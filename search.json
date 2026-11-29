@@ -7319,7 +7319,7 @@
     "href": "slides/slides-11-01.html#minheap-implementation-4",
     "title": "Heap",
     "section": "MinHeap – implementation",
-    "text": "MinHeap – implementation\nLet’s implement insert(T value)\n\nDo something about length reaching capacity, i.e., data.length (can throw error, or expand array)\nPlace value argument at the next open spot/end of “list” (length is the index for the next open spot)\nUpdate length variable (we have one more element in our heap)\nBubble up (compare inserted value with its parent, swapping if inserted value is smaller than parent)\n\nImplement toString() to check your insertion. Submit your Heap.java and MinHeap.java to gradescope"
+    "text": "MinHeap – implementation\nLet’s implement insert(T value)\n\nDo something about length reaching capacity, i.e., data.length (can throw error, or expand array)\nPlace value argument at the next open spot/end of “list” (length is the index for the next open spot)\nUpdate length variable (we have one more element in our heap)\nBubble up (compare inserted value with its parent, swapping if inserted value is smaller than parent)\n\nImplement toString() to check your insertion. Submit your Heap.java and MinHeap.java (with insert, peek, isEmpty, length methods) to gradescope"
   },
   {
     "objectID": "slides/slides-11-01.html#minheap-implementation-5",
