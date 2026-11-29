@@ -1296,10 +1296,80 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 </ul>
 <p>Note: in Java, <code>(0 - 1) / 2</code> is <code>0</code>, so the root would be its own “parent” – that’s why we need a <code>hasParent</code> check</p>
 </section>
-<section id="heap-array-implementation-2" class="slide level2 smaller">
+<section id="heap-array-implementation-2" class="slide level2">
 <h2>Heap – array implementation</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="480" viewbox="0.00 0.00 170.00 188.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
+<title>heap</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-184 166,-184 166,4 -4,4"></polygon>
+<!-- 10 -->
+<g id="node1" class="node">
+<title>10</title>
+<ellipse fill="none" stroke="black" cx="99" cy="-162" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="99" y="-157.8" font-family="Times,serif" font-size="14.00">10</text>
+</g>
+<!-- 15 -->
+<g id="node2" class="node">
+<title>15</title>
+<ellipse fill="none" stroke="black" cx="63" cy="-90" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="63" y="-85.8" font-family="Times,serif" font-size="14.00">15</text>
+</g>
+<!-- 10&#45;&#45;15 -->
+<g id="edge1" class="edge">
+<title>10--15</title>
+<path fill="none" stroke="black" d="M90.65,-144.76C84.83,-133.46 77.11,-118.44 71.3,-107.15" />
+</g>
+<!-- 20 -->
+<g id="node3" class="node">
+<title>20</title>
+<ellipse fill="none" stroke="black" cx="135" cy="-90" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="135" y="-85.8" font-family="Times,serif" font-size="14.00">20</text>
+</g>
+<!-- 10&#45;&#45;20 -->
+<g id="edge2" class="edge">
+<title>10--20</title>
+<path fill="none" stroke="black" d="M107.35,-144.76C113.17,-133.46 120.89,-118.44 126.7,-107.15" />
+</g>
+<!-- 30 -->
+<g id="node4" class="node">
+<title>30</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-18" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">30</text>
+</g>
+<!-- 15&#45;&#45;30 -->
+<g id="edge3" class="edge">
+<title>15--30</title>
+<path fill="none" stroke="black" d="M54.65,-72.76C48.83,-61.46 41.11,-46.44 35.3,-35.15" />
+</g>
+<!-- 40 -->
+<g id="node5" class="node">
+<title>40</title>
+<ellipse fill="none" stroke="black" cx="99" cy="-18" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="99" y="-13.8" font-family="Times,serif" font-size="14.00">40</text>
+</g>
+<!-- 15&#45;&#45;40 -->
+<g id="edge4" class="edge">
+<title>15--40</title>
+<path fill="none" stroke="black" d="M71.35,-72.76C77.17,-61.46 84.89,-46.44 90.7,-35.15" />
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
 <pre><code>Index:   0   1   2   3   4
 Value: [10, 15, 20, 30, 40]</code></pre>
+</section>
+<section id="heap-array-implementation-3" class="slide level2 smaller">
+<h2>Heap – array implementation</h2>
+<p>15 is at index 1: Left child of 15 is at <span class="math inline">\(2 * 1 + 1 = 3\)</span> (value 30)</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -1351,7 +1421,7 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 <!-- 40 -->
 <g id="node5" class="node">
 <title>40</title>
-<ellipse fill="pink" stroke="black" cx="99" cy="-18" rx="27" ry="18"></ellipse>
+<ellipse fill="none" stroke="black" cx="99" cy="-18" rx="27" ry="18"></ellipse>
 <text text-anchor="middle" x="99" y="-13.8" font-family="Times,serif" font-size="14.00">40</text>
 </g>
 <!-- 15&#45;&#45;40 -->
@@ -1366,12 +1436,152 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 </div>
 </div>
 </div>
-<p>15 is at index 1:</p>
-<ul>
-<li>Left child of 15 is at <span class="math inline">\(2 * 1 + 1 = 3\)</span> (value 30)</li>
-<li>Right child of 15 is at <span class="math inline">\(2 * 1 + 2 = 4\)</span> (value 40)</li>
-<li>Parent of 15 is at <span class="math inline">\((1 - 1) / 2 = 0\)</span> (value 10)</li>
-</ul>
+<pre><code>Index:   0   1   2   3   4
+Value: [10, 15, 20, 30, 40]</code></pre>
+</section>
+<section id="heap-array-implementation-4" class="slide level2 smaller">
+<h2>Heap – array implementation</h2>
+<p>15 is at index 1: Right child of 15 is at <span class="math inline">\(2 * 1 + 2 = 4\)</span> (value 40)</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="480" viewbox="0.00 0.00 170.00 188.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
+<title>heap</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-184 166,-184 166,4 -4,4"></polygon>
+<!-- 10 -->
+<g id="node1" class="node">
+<title>10</title>
+<ellipse fill="none" stroke="black" cx="99" cy="-162" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="99" y="-157.8" font-family="Times,serif" font-size="14.00">10</text>
+</g>
+<!-- 15 -->
+<g id="node2" class="node">
+<title>15</title>
+<ellipse fill="lightblue" stroke="black" cx="63" cy="-90" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="63" y="-85.8" font-family="Times,serif" font-size="14.00">15</text>
+</g>
+<!-- 10&#45;&#45;15 -->
+<g id="edge1" class="edge">
+<title>10--15</title>
+<path fill="none" stroke="black" d="M90.65,-144.76C84.83,-133.46 77.11,-118.44 71.3,-107.15" />
+</g>
+<!-- 20 -->
+<g id="node3" class="node">
+<title>20</title>
+<ellipse fill="none" stroke="black" cx="135" cy="-90" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="135" y="-85.8" font-family="Times,serif" font-size="14.00">20</text>
+</g>
+<!-- 10&#45;&#45;20 -->
+<g id="edge2" class="edge">
+<title>10--20</title>
+<path fill="none" stroke="black" d="M107.35,-144.76C113.17,-133.46 120.89,-118.44 126.7,-107.15" />
+</g>
+<!-- 30 -->
+<g id="node4" class="node">
+<title>30</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-18" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">30</text>
+</g>
+<!-- 15&#45;&#45;30 -->
+<g id="edge3" class="edge">
+<title>15--30</title>
+<path fill="none" stroke="black" d="M54.65,-72.76C48.83,-61.46 41.11,-46.44 35.3,-35.15" />
+</g>
+<!-- 40 -->
+<g id="node5" class="node">
+<title>40</title>
+<ellipse fill="lightgreen" stroke="black" cx="99" cy="-18" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="99" y="-13.8" font-family="Times,serif" font-size="14.00">40</text>
+</g>
+<!-- 15&#45;&#45;40 -->
+<g id="edge4" class="edge">
+<title>15--40</title>
+<path fill="none" stroke="black" d="M71.35,-72.76C77.17,-61.46 84.89,-46.44 90.7,-35.15" />
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<pre><code>Index:   0   1   2   3   4
+Value: [10, 15, 20, 30, 40]</code></pre>
+</section>
+<section id="heap-array-implementation-5" class="slide level2 smaller">
+<h2>Heap – array implementation</h2>
+<p>15 is at index 1: Parent of 15 is at <span class="math inline">\((1 - 1) / 2 = 0\)</span> (value 10)</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="480" viewbox="0.00 0.00 170.00 188.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
+<title>heap</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-184 166,-184 166,4 -4,4"></polygon>
+<!-- 10 -->
+<g id="node1" class="node">
+<title>10</title>
+<ellipse fill="lightgreen" stroke="black" cx="99" cy="-162" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="99" y="-157.8" font-family="Times,serif" font-size="14.00">10</text>
+</g>
+<!-- 15 -->
+<g id="node2" class="node">
+<title>15</title>
+<ellipse fill="lightblue" stroke="black" cx="63" cy="-90" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="63" y="-85.8" font-family="Times,serif" font-size="14.00">15</text>
+</g>
+<!-- 10&#45;&#45;15 -->
+<g id="edge1" class="edge">
+<title>10--15</title>
+<path fill="none" stroke="black" d="M90.65,-144.76C84.83,-133.46 77.11,-118.44 71.3,-107.15" />
+</g>
+<!-- 20 -->
+<g id="node3" class="node">
+<title>20</title>
+<ellipse fill="none" stroke="black" cx="135" cy="-90" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="135" y="-85.8" font-family="Times,serif" font-size="14.00">20</text>
+</g>
+<!-- 10&#45;&#45;20 -->
+<g id="edge2" class="edge">
+<title>10--20</title>
+<path fill="none" stroke="black" d="M107.35,-144.76C113.17,-133.46 120.89,-118.44 126.7,-107.15" />
+</g>
+<!-- 30 -->
+<g id="node4" class="node">
+<title>30</title>
+<ellipse fill="none" stroke="black" cx="27" cy="-18" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">30</text>
+</g>
+<!-- 15&#45;&#45;30 -->
+<g id="edge3" class="edge">
+<title>15--30</title>
+<path fill="none" stroke="black" d="M54.65,-72.76C48.83,-61.46 41.11,-46.44 35.3,-35.15" />
+</g>
+<!-- 40 -->
+<g id="node5" class="node">
+<title>40</title>
+<ellipse fill="none" stroke="black" cx="99" cy="-18" rx="27" ry="18"></ellipse>
+<text text-anchor="middle" x="99" y="-13.8" font-family="Times,serif" font-size="14.00">40</text>
+</g>
+<!-- 15&#45;&#45;40 -->
+<g id="edge4" class="edge">
+<title>15--40</title>
+<path fill="none" stroke="black" d="M71.35,-72.76C77.17,-61.46 84.89,-46.44 90.7,-35.15" />
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<pre><code>Index:   0   1   2   3   4
+Value: [10, 15, 20, 30, 40]</code></pre>
 </section>
 <section id="heap-operations" class="slide level2">
 <h2>Heap – operations</h2>
@@ -1395,13 +1605,15 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 <section id="heap-insert-1" class="slide level2">
 <h2>Heap – insert</h2>
 <p>Let’s insert <code>2</code> in our min heap:</p>
+<pre><code>Index:   0   1   2   3   4
+Value: [10, 15, 20, 30, 40]</code></pre>
 <ol type="1">
 <li>Place the new value at the next open spot (end of array)</li>
 </ol>
 <pre><code>Index:   0   1   2   3   4  5
 Value: [10, 15, 20, 30, 40, 2]</code></pre>
 </section>
-<section id="heap-insert-2" class="slide level2">
+<section id="heap-insert-2" class="slide level2 smaller">
 <h2>Heap – insert</h2>
 <p>Let’s insert <code>2</code> in our min heap:</p>
 <ol type="1">
@@ -1469,7 +1681,7 @@ Value: [10, 15, 20, 30, 40, 2]</code></pre>
 <!-- 2 -->
 <g id="node6" class="node">
 <title>2</title>
-<ellipse fill="none" stroke="black" cx="171" cy="-18" rx="27" ry="18"></ellipse>
+<ellipse fill="lightblue" stroke="black" cx="171" cy="-18" rx="27" ry="18"></ellipse>
 <text text-anchor="middle" x="171" y="-13.8" font-family="Times,serif" font-size="14.00">2</text>
 </g>
 <!-- 20&#45;&#45;2 -->
@@ -1499,19 +1711,18 @@ Value: [10, 15, 20, 30, 40, 2]</code></pre>
 <p>Let’s insert <code>2</code> in our min heap:</p>
 <ol start="2" type="1">
 <li>Compare with its parent – if it violates the heap property, swap</li>
-<li>Repeat until the property is restored</li>
+<li>Repeat (compare with parent) until the property is restored</li>
 </ol>
 <pre><code>Index:   0   1   2   3   4  5
 Value: [10, 15, 20, 30, 40, 2]</code></pre>
-<div class="columns">
-<div class="column" style="width:55%;">
-<p>Parent is at <span class="math inline">\((i - 1) / 2\)</span>:</p>
 <ul>
 <li>parent of index 5 is at index <span class="math inline">\((5 - 1) / 2 = 2\)</span>, swap</li>
 </ul>
 <pre><code>Index:   0   1  2   3   4  5
 Value: [10, 15, 2, 30, 40, 20]</code></pre>
-</div><div class="column" style="width:45%;">
+</section>
+<section id="heap-insert-4" class="slide level2">
+<h2>Heap – insert</h2>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -1541,7 +1752,7 @@ Value: [10, 15, 2, 30, 40, 20]</code></pre>
 <!-- 2 -->
 <g id="node3" class="node">
 <title>2</title>
-<ellipse fill="none" stroke="black" cx="171" cy="-90" rx="27" ry="18"></ellipse>
+<ellipse fill="lightblue" stroke="black" cx="171" cy="-90" rx="27" ry="18"></ellipse>
 <text text-anchor="middle" x="171" y="-85.8" font-family="Times,serif" font-size="14.00">2</text>
 </g>
 <!-- 10&#45;&#45;2 -->
@@ -1598,9 +1809,8 @@ Value: [10, 15, 2, 30, 40, 20]</code></pre>
 </div>
 </div>
 </div>
-</div></div>
 </section>
-<section id="heap-insert-4" class="slide level2">
+<section id="heap-insert-5" class="slide level2">
 <h2>Heap – insert</h2>
 <ol start="2" type="1">
 <li>Compare with its parent – if it violates the heap property, swap</li>
@@ -1608,15 +1818,14 @@ Value: [10, 15, 2, 30, 40, 20]</code></pre>
 </ol>
 <pre><code>Index:   0   1  2   3   4  5
 Value: [10, 15, 2, 30, 40, 20]</code></pre>
-<div class="columns">
-<div class="column" style="width:55%;">
-<p>Parent is at <span class="math inline">\((i - 1) / 2\)</span>:</p>
 <ul>
 <li>parent of index 2 is at index <span class="math inline">\((2 - 1) / 2 = 0\)</span> (integer division), swap</li>
 </ul>
 <pre><code>Index:   0   1  2   3   4  5
 Value: [2, 15, 10, 30, 40, 20]</code></pre>
-</div><div class="column" style="width:45%;">
+</section>
+<section id="heap-insert-6" class="slide level2">
+<h2>Heap – insert</h2>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -1629,7 +1838,7 @@ Value: [2, 15, 10, 30, 40, 20]</code></pre>
 <!-- 2 -->
 <g id="node1" class="node">
 <title>2</title>
-<ellipse fill="none" stroke="black" cx="135" cy="-162" rx="27" ry="18"></ellipse>
+<ellipse fill="lightblue" stroke="black" cx="135" cy="-162" rx="27" ry="18"></ellipse>
 <text text-anchor="middle" x="135" y="-157.8" font-family="Times,serif" font-size="14.00">2</text>
 </g>
 <!-- 15 -->
@@ -1703,7 +1912,6 @@ Value: [2, 15, 10, 30, 40, 20]</code></pre>
 </div>
 </div>
 </div>
-</div></div>
 </section>
 <section id="result" class="slide level2">
 <h2>Result</h2>
@@ -1837,7 +2045,7 @@ Value: [20, 15, 10, 30, 40]</code></pre>
 <!-- 20 -->
 <g id="node1" class="node">
 <title>20</title>
-<ellipse fill="none" stroke="black" cx="99" cy="-162" rx="27" ry="18"></ellipse>
+<ellipse fill="lightblue" stroke="black" cx="99" cy="-162" rx="27" ry="18"></ellipse>
 <text text-anchor="middle" x="99" y="-157.8" font-family="Times,serif" font-size="14.00">20</text>
 </g>
 <!-- 15 -->
@@ -1900,15 +2108,15 @@ Value: [20, 15, 10, 30, 40]</code></pre>
 </ol>
 <pre><code>Index:   0   1  2   3   4  
 Value: [20, 15, 10, 30, 40]</code></pre>
-<div class="columns">
-<div class="column" style="width:55%;">
 <ul>
 <li>Children of root are at indices 1 and 2</li>
 <li>Smaller child is 10 (index 2): swap with root</li>
 </ul>
 <pre><code>Index:   0   1  2   3   4  
 Value: [10, 15, 20, 30, 40]</code></pre>
-</div><div class="column" style="width:45%;">
+</section>
+<section id="heap-minmax-deletion-4" class="slide level2">
+<h2>Heap – min/max (deletion)</h2>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -1938,7 +2146,7 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 <!-- 20 -->
 <g id="node3" class="node">
 <title>20</title>
-<ellipse fill="none" stroke="black" cx="135" cy="-90" rx="27" ry="18"></ellipse>
+<ellipse fill="lightblue" stroke="black" cx="135" cy="-90" rx="27" ry="18"></ellipse>
 <text text-anchor="middle" x="135" y="-85.8" font-family="Times,serif" font-size="14.00">20</text>
 </g>
 <!-- 10&#45;&#45;20 -->
@@ -1975,13 +2183,10 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 </div>
 </div>
 </div>
-</div></div>
 </section>
 <section id="why-swap-with-the-smaller-child" class="slide level2">
 <h2>Why swap with the <em>smaller</em> child?</h2>
 <p>What if we had swapped 20 with 15 (the larger child) instead?</p>
-<div class="columns">
-<div class="column" style="width:55%;">
 <pre><code>Index:   0   1  2   3   4  
 Value: [15, 20, 10, 30, 40]</code></pre>
 <ul>
@@ -1989,76 +2194,8 @@ Value: [15, 20, 10, 30, 40]</code></pre>
 <li>The root is no longer the minimum</li>
 <li>Swapping with the smaller child guarantees the new parent is ≤ both children</li>
 </ul>
-</div><div class="column" style="width:45%;">
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class><p></p>
-<div>
-<svg width="960" height="480" viewbox="0.00 0.00 170.00 188.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 184)">
-<title>heap</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-184 166,-184 166,4 -4,4"></polygon>
-<!-- 15 -->
-<g id="node1" class="node">
-<title>15</title>
-<ellipse fill="none" stroke="red" cx="99" cy="-162" rx="27" ry="18"></ellipse>
-<text text-anchor="middle" x="99" y="-157.8" font-family="Times,serif" font-size="14.00" fill="red">15</text>
-</g>
-<!-- 20 -->
-<g id="node2" class="node">
-<title>20</title>
-<ellipse fill="none" stroke="black" cx="63" cy="-90" rx="27" ry="18"></ellipse>
-<text text-anchor="middle" x="63" y="-85.8" font-family="Times,serif" font-size="14.00">20</text>
-</g>
-<!-- 15&#45;&#45;20 -->
-<g id="edge1" class="edge">
-<title>15--20</title>
-<path fill="none" stroke="black" d="M90.65,-144.76C84.83,-133.46 77.11,-118.44 71.3,-107.15" />
-</g>
-<!-- 10 -->
-<g id="node3" class="node">
-<title>10</title>
-<ellipse fill="none" stroke="red" cx="135" cy="-90" rx="27" ry="18"></ellipse>
-<text text-anchor="middle" x="135" y="-85.8" font-family="Times,serif" font-size="14.00" fill="red">10</text>
-</g>
-<!-- 15&#45;&#45;10 -->
-<g id="edge2" class="edge">
-<title>15--10</title>
-<path fill="none" stroke="black" d="M107.35,-144.76C113.17,-133.46 120.89,-118.44 126.7,-107.15" />
-</g>
-<!-- 30 -->
-<g id="node4" class="node">
-<title>30</title>
-<ellipse fill="none" stroke="black" cx="27" cy="-18" rx="27" ry="18"></ellipse>
-<text text-anchor="middle" x="27" y="-13.8" font-family="Times,serif" font-size="14.00">30</text>
-</g>
-<!-- 20&#45;&#45;30 -->
-<g id="edge3" class="edge">
-<title>20--30</title>
-<path fill="none" stroke="black" d="M54.65,-72.76C48.83,-61.46 41.11,-46.44 35.3,-35.15" />
-</g>
-<!-- 40 -->
-<g id="node5" class="node">
-<title>40</title>
-<ellipse fill="none" stroke="black" cx="99" cy="-18" rx="27" ry="18"></ellipse>
-<text text-anchor="middle" x="99" y="-13.8" font-family="Times,serif" font-size="14.00">40</text>
-</g>
-<!-- 20&#45;&#45;40 -->
-<g id="edge4" class="edge">
-<title>20--40</title>
-<path fill="none" stroke="black" d="M71.35,-72.76C77.17,-61.46 84.89,-46.44 90.7,-35.15" />
-</g>
-</g>
-</svg>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-</div></div>
 </section>
-<section id="heap-minmax-deletion-4" class="slide level2">
+<section id="heap-minmax-deletion-5" class="slide level2">
 <h2>Heap – min/max (deletion)</h2>
 <ol start="3" type="1">
 <li>Compare with children – swap with the smaller child if needed</li>
@@ -2141,7 +2278,7 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 </div>
 </div>
 </section>
-<section id="heap-vs.-bst-runtime" class="slide level2 smaller">
+<section id="heap-vs.-bst-runtime" class="slide level2">
 <h2>Heap vs. BST runtime</h2>
 <pre><code>  ┌────────────────────┬──────────────────────────────┬────────────────────┐
   │                    │             BST              │        Heap        │
@@ -2158,62 +2295,67 @@ Value: [10, 15, 20, 30, 40]</code></pre>
   ├────────────────────┼──────────────────────────────┼────────────────────┤ 
   │ Shape guarantee    │ None                         │ Always complete    │
   └────────────────────┴──────────────────────────────┴────────────────────┘  </code></pre>
+</section></section>
+<section>
+<section id="java-implementation" class="title-slide slide level1 center">
+<h1>Java Implementation</h1>
+
 </section>
 <section id="heap-interface" class="slide level2">
 <h2>Heap – interface</h2>
-<div class="sourceCode" id="cb20"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb20-1"><a></a>public interface Heap&lt;T&gt; {</span>
-<span id="cb20-2"><a></a>  void insert(T value);</span>
-<span id="cb20-3"><a></a>  T pop();</span>
-<span id="cb20-4"><a></a>  T peek();</span>
-<span id="cb20-5"><a></a>  boolean isEmpty();</span>
-<span id="cb20-6"><a></a>  int length();</span>
-<span id="cb20-7"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb24-1"><a></a>public interface Heap&lt;T&gt; {</span>
+<span id="cb24-2"><a></a>  void insert(T value);</span>
+<span id="cb24-3"><a></a>  T pop();</span>
+<span id="cb24-4"><a></a>  T peek();</span>
+<span id="cb24-5"><a></a>  boolean isEmpty();</span>
+<span id="cb24-6"><a></a>  int length();</span>
+<span id="cb24-7"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-implementation" class="slide level2">
 <h2>MinHeap – implementation</h2>
-<div class="sourceCode" id="cb21"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb21-1"><a></a>public class MinHeap&lt;T extends Comparable&lt;T&gt;&gt; implements Heap&lt;T&gt; {</span>
-<span id="cb21-2"><a></a>    private T[] data;</span>
-<span id="cb21-3"><a></a>    private int length; // number of elements currently in the heap</span>
-<span id="cb21-4"><a></a></span>
-<span id="cb21-5"><a></a>    @SuppressWarnings(&quot;unchecked&quot;)</span>
-<span id="cb21-6"><a></a>    public MinHeap(int capacity) {</span>
-<span id="cb21-7"><a></a>        data = (T[]) new Comparable[capacity]; // Comparable, not Object</span>
-<span id="cb21-8"><a></a>        this.length = 0;</span>
-<span id="cb21-9"><a></a>    }</span>
-<span id="cb21-10"><a></a>    </span>
-<span id="cb21-11"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb25-1"><a></a>public class MinHeap&lt;T extends Comparable&lt;T&gt;&gt; implements Heap&lt;T&gt; {</span>
+<span id="cb25-2"><a></a>    private T[] data;</span>
+<span id="cb25-3"><a></a>    private int length; // number of elements currently in the heap</span>
+<span id="cb25-4"><a></a></span>
+<span id="cb25-5"><a></a>    @SuppressWarnings(&quot;unchecked&quot;)</span>
+<span id="cb25-6"><a></a>    public MinHeap(int capacity) {</span>
+<span id="cb25-7"><a></a>        data = (T[]) new Comparable[capacity]; // Comparable, not Object</span>
+<span id="cb25-8"><a></a>        this.length = 0;</span>
+<span id="cb25-9"><a></a>    }</span>
+<span id="cb25-10"><a></a>    </span>
+<span id="cb25-11"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-implementation-1" class="slide level2">
 <h2>MinHeap – implementation</h2>
-<p>Here are the extra methods we need to implement in <code>MinHeap</code> (besides all methods in the <code>Heap</code> interface):</p>
+<p>Here are the helper methods we need to implement in <code>MinHeap</code> (besides all methods in the <code>Heap</code> interface):</p>
 <p>Methods to get indices of left and right child, and parent:</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb22-1"><a></a>private int parent(int i)     { return (i - 1) / 2; }</span>
-<span id="cb22-2"><a></a>private int leftChild(int i)  { return 2 * i + 1; }</span>
-<span id="cb22-3"><a></a>private int rightChild(int i) { return 2 * i + 2; }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb26-1"><a></a>private int parent(int i)     { return (i - 1) / 2; }</span>
+<span id="cb26-2"><a></a>private int leftChild(int i)  { return 2 * i + 1; }</span>
+<span id="cb26-3"><a></a>private int rightChild(int i) { return 2 * i + 2; }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-implementation-2" class="slide level2">
 <h2>MinHeap – implementation</h2>
-<p>Here are the extra methods we need to implement in <code>MinHeap</code> (besides all methods in the <code>Heap</code> interface):</p>
+<p>Here are the helper methods we need to implement in <code>MinHeap</code> (besides all methods in the <code>Heap</code> interface):</p>
 <p>Methods to check if there is a parent, a left or right child:</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb23-1"><a></a>private boolean hasParent(int i)     { return i &gt; 0; }</span>
-<span id="cb23-2"><a></a>private boolean hasLeftChild(int i)  { return leftChild(i) &lt; length; }</span>
-<span id="cb23-3"><a></a>private boolean hasRightChild(int i) { return rightChild(i) &lt; length; }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb27-1"><a></a>private boolean hasParent(int i)     { return i &gt; 0; }</span>
+<span id="cb27-2"><a></a>private boolean hasLeftChild(int i)  { return leftChild(i) &lt; length; }</span>
+<span id="cb27-3"><a></a>private boolean hasRightChild(int i) { return rightChild(i) &lt; length; }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-implementation-3" class="slide level2">
 <h2>MinHeap – implementation</h2>
-<p>Here are the extra methods we need to implement in <code>MinHeap</code> (besides all methods in the <code>Heap</code> interface):</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb24-1"><a></a>private void swap(int a, int b) {</span>
-<span id="cb24-2"><a></a>  T temp = data[a];</span>
-<span id="cb24-3"><a></a>  data[a] = data[b];</span>
-<span id="cb24-4"><a></a>  data[b] = temp;</span>
-<span id="cb24-5"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Here are the helper methods we need to implement in <code>MinHeap</code> (besides all methods in the <code>Heap</code> interface):</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb28-1"><a></a>private void swap(int a, int b) {</span>
+<span id="cb28-2"><a></a>  T temp = data[a];</span>
+<span id="cb28-3"><a></a>  data[a] = data[b];</span>
+<span id="cb28-4"><a></a>  data[b] = temp;</span>
+<span id="cb28-5"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-implementation-4" class="slide level2 smaller">
 <h2>MinHeap – implementation</h2>
 <p>Let’s implement <code>insert(T value)</code></p>
 <ol type="1">
 <li>Do something about length reaching capacity, i.e., <code>data.length</code> (can throw error, or expand array)</li>
-<li>Place value argument at the next open spot (length is the index for the next open spot)</li>
+<li>Place value argument at the next open spot/end of “list” (length is the index for the next open spot)</li>
 <li>Update length variable (we have one more element in our heap)</li>
 <li>Bubble up (compare inserted value with its parent, swapping if inserted value is smaller than parent)</li>
 </ol>
@@ -2222,47 +2364,47 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 <section id="minheap-implementation-5" class="slide level2">
 <h2>MinHeap – implementation</h2>
 <p>Implement <code>toString()</code> to check your insertion. Submit your <code>Heap.java</code> and <code>MinHeap.java</code> to <a href>gradescope</a></p>
-<div class="sourceCode" id="cb25"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb25-1"><a></a>public static void main(String[] args) {</span>
-<span id="cb25-2"><a></a>        MinHeap&lt;Integer&gt; heap = new MinHeap&lt;&gt;(10);</span>
-<span id="cb25-3"><a></a></span>
-<span id="cb25-4"><a></a>        heap.insert(40);</span>
-<span id="cb25-5"><a></a>        heap.insert(15);</span>
-<span id="cb25-6"><a></a>        heap.insert(30);</span>
-<span id="cb25-7"><a></a>        heap.insert(5);</span>
-<span id="cb25-8"><a></a>        heap.insert(10);</span>
-<span id="cb25-9"><a></a>        heap.insert(20);</span>
-<span id="cb25-10"><a></a>        heap.insert(0);</span>
-<span id="cb25-11"><a></a>        heap.insert(2);</span>
-<span id="cb25-12"><a></a></span>
-<span id="cb25-13"><a></a>        System.out.println(heap);</span>
-<span id="cb25-14"><a></a>    }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb29-1"><a></a>public static void main(String[] args) {</span>
+<span id="cb29-2"><a></a>        MinHeap&lt;Integer&gt; heap = new MinHeap&lt;&gt;(10);</span>
+<span id="cb29-3"><a></a></span>
+<span id="cb29-4"><a></a>        heap.insert(40);</span>
+<span id="cb29-5"><a></a>        heap.insert(15);</span>
+<span id="cb29-6"><a></a>        heap.insert(30);</span>
+<span id="cb29-7"><a></a>        heap.insert(5);</span>
+<span id="cb29-8"><a></a>        heap.insert(10);</span>
+<span id="cb29-9"><a></a>        heap.insert(20);</span>
+<span id="cb29-10"><a></a>        heap.insert(0);</span>
+<span id="cb29-11"><a></a>        heap.insert(2);</span>
+<span id="cb29-12"><a></a></span>
+<span id="cb29-13"><a></a>        System.out.println(heap);</span>
+<span id="cb29-14"><a></a>    }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Expected output: <code>[ 0 2 5 10 15 30 20 40 ]</code></p>
 </section>
 <section id="minheap-bubbleup" class="slide level2">
 <h2>MinHeap – bubbleUp</h2>
-<div class="sourceCode" id="cb26"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb26-1"><a></a>private void bubbleUp(int i) {</span>
-<span id="cb26-2"><a></a>  while (hasParent(i) &amp;&amp; data[i].compareTo(data[parent(i)]) &lt; 0) {</span>
-<span id="cb26-3"><a></a>    swap(i, parent(i));</span>
-<span id="cb26-4"><a></a>    i = parent(i);</span>
-<span id="cb26-5"><a></a>  }</span>
-<span id="cb26-6"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb30-1"><a></a>private void bubbleUp(int i) {</span>
+<span id="cb30-2"><a></a>  while (hasParent(i) &amp;&amp; data[i].compareTo(data[parent(i)]) &lt; 0) {</span>
+<span id="cb30-3"><a></a>    swap(i, parent(i));</span>
+<span id="cb30-4"><a></a>    i = parent(i);</span>
+<span id="cb30-5"><a></a>  }</span>
+<span id="cb30-6"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-tostring" class="slide level2">
 <h2>MinHeap – toString</h2>
-<div class="sourceCode" id="cb27"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb27-1"><a></a>public String toString() {</span>
-<span id="cb27-2"><a></a>  String out = &quot;[ &quot;;</span>
-<span id="cb27-3"><a></a>  for (int i = 0; i &lt; length; i++) out += data[i] + &quot; &quot;;</span>
-<span id="cb27-4"><a></a>  return out + &quot;]&quot;;</span>
-<span id="cb27-5"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb31-1"><a></a>public String toString() {</span>
+<span id="cb31-2"><a></a>  String out = &quot;[ &quot;;</span>
+<span id="cb31-3"><a></a>  for (int i = 0; i &lt; length; i++) out += data[i] + &quot; &quot;;</span>
+<span id="cb31-4"><a></a>  return out + &quot;]&quot;;</span>
+<span id="cb31-5"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-insert" class="slide level2">
 <h2>MinHeap – insert</h2>
-<div class="sourceCode" id="cb28"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb28-1"><a></a>public void insert(T value) {</span>
-<span id="cb28-2"><a></a>  if (length == data.length) throw new IllegalStateException(&quot;Heap is full&quot;);</span>
-<span id="cb28-3"><a></a>  data[length] = value;   // place at the end</span>
-<span id="cb28-4"><a></a>  length++;</span>
-<span id="cb28-5"><a></a>  bubbleUp(length - 1);   // restore heap property</span>
-<span id="cb28-6"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb32-1"><a></a>public void insert(T value) {</span>
+<span id="cb32-2"><a></a>  if (length == data.length) throw new IllegalStateException(&quot;Heap is full&quot;);</span>
+<span id="cb32-3"><a></a>  data[length] = value;   // place at the end</span>
+<span id="cb32-4"><a></a>  length++;</span>
+<span id="cb32-5"><a></a>  bubbleUp(length - 1);   // restore heap property</span>
+<span id="cb32-6"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-implementation-6" class="slide level2">
 <h2>MinHeap – implementation</h2>
@@ -2279,56 +2421,56 @@ Value: [10, 15, 20, 30, 40]</code></pre>
 <section id="minheap-implementation-7" class="slide level2">
 <h2>MinHeap – implementation</h2>
 <p>Submit your <code>Heap.java</code> and <code>MinHeap.java</code> to <a href>gradescope</a></p>
-<div class="sourceCode" id="cb29"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb29-1"><a></a>public static void main(String[] args) {</span>
-<span id="cb29-2"><a></a>        MinHeap&lt;Integer&gt; heap = new MinHeap&lt;&gt;(10);</span>
-<span id="cb29-3"><a></a></span>
-<span id="cb29-4"><a></a>        heap.insert(40);</span>
-<span id="cb29-5"><a></a>        heap.insert(15);</span>
-<span id="cb29-6"><a></a>        heap.insert(30);</span>
-<span id="cb29-7"><a></a>        heap.insert(5);</span>
-<span id="cb29-8"><a></a>        heap.insert(10);</span>
-<span id="cb29-9"><a></a>        heap.insert(20);</span>
-<span id="cb29-10"><a></a>        heap.insert(0);</span>
-<span id="cb29-11"><a></a>        heap.insert(2);</span>
-<span id="cb29-12"><a></a></span>
-<span id="cb29-13"><a></a>        System.out.print(&quot;After inserts: &quot;);</span>
-<span id="cb29-14"><a></a>        System.out.println(heap);</span>
-<span id="cb29-15"><a></a></span>
-<span id="cb29-16"><a></a>        System.out.println(&quot;\nRemoving in order:&quot;);</span>
-<span id="cb29-17"><a></a>        while (!heap.isEmpty()) {</span>
-<span id="cb29-18"><a></a>            System.out.println(heap.pop());</span>
-<span id="cb29-19"><a></a>        }</span>
-<span id="cb29-20"><a></a>    }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb33-1"><a></a>public static void main(String[] args) {</span>
+<span id="cb33-2"><a></a>        MinHeap&lt;Integer&gt; heap = new MinHeap&lt;&gt;(10);</span>
+<span id="cb33-3"><a></a></span>
+<span id="cb33-4"><a></a>        heap.insert(40);</span>
+<span id="cb33-5"><a></a>        heap.insert(15);</span>
+<span id="cb33-6"><a></a>        heap.insert(30);</span>
+<span id="cb33-7"><a></a>        heap.insert(5);</span>
+<span id="cb33-8"><a></a>        heap.insert(10);</span>
+<span id="cb33-9"><a></a>        heap.insert(20);</span>
+<span id="cb33-10"><a></a>        heap.insert(0);</span>
+<span id="cb33-11"><a></a>        heap.insert(2);</span>
+<span id="cb33-12"><a></a></span>
+<span id="cb33-13"><a></a>        System.out.print(&quot;After inserts: &quot;);</span>
+<span id="cb33-14"><a></a>        System.out.println(heap);</span>
+<span id="cb33-15"><a></a></span>
+<span id="cb33-16"><a></a>        System.out.println(&quot;\nRemoving in order:&quot;);</span>
+<span id="cb33-17"><a></a>        while (!heap.isEmpty()) {</span>
+<span id="cb33-18"><a></a>            System.out.println(heap.pop());</span>
+<span id="cb33-19"><a></a>        }</span>
+<span id="cb33-20"><a></a>    }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-bubbledown" class="slide level2">
 <h2>MinHeap – bubbleDown</h2>
-<div class="sourceCode" id="cb30"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb30-1"><a></a>private void bubbleDown(int i) {</span>
-<span id="cb30-2"><a></a>  while (hasLeftChild(i)) {</span>
-<span id="cb30-3"><a></a>    int smallerChild = leftChild(i);</span>
-<span id="cb30-4"><a></a>    </span>
-<span id="cb30-5"><a></a>    // find the smaller of the two children</span>
-<span id="cb30-6"><a></a>    if (hasRightChild(i) &amp;&amp; data[rightChild(i)].compareTo(data[leftChild(i)]) &lt; 0) {</span>
-<span id="cb30-7"><a></a>      smallerChild = rightChild(i);</span>
-<span id="cb30-8"><a></a>    }</span>
-<span id="cb30-9"><a></a>    </span>
-<span id="cb30-10"><a></a>    if (data[i].compareTo(data[smallerChild])  &lt;= 0) return;</span>
-<span id="cb30-11"><a></a>    </span>
-<span id="cb30-12"><a></a>    swap(i, smallerChild);</span>
-<span id="cb30-13"><a></a>    i = smallerChild;</span>
-<span id="cb30-14"><a></a>  }</span>
-<span id="cb30-15"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb34"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb34-1"><a></a>private void bubbleDown(int i) {</span>
+<span id="cb34-2"><a></a>  while (hasLeftChild(i)) {</span>
+<span id="cb34-3"><a></a>    int smallerChild = leftChild(i);</span>
+<span id="cb34-4"><a></a>    </span>
+<span id="cb34-5"><a></a>    // find the smaller of the two children</span>
+<span id="cb34-6"><a></a>    if (hasRightChild(i) &amp;&amp; data[rightChild(i)].compareTo(data[leftChild(i)]) &lt; 0) {</span>
+<span id="cb34-7"><a></a>      smallerChild = rightChild(i);</span>
+<span id="cb34-8"><a></a>    }</span>
+<span id="cb34-9"><a></a>    </span>
+<span id="cb34-10"><a></a>    if (data[i].compareTo(data[smallerChild])  &lt;= 0) return;</span>
+<span id="cb34-11"><a></a>    </span>
+<span id="cb34-12"><a></a>    swap(i, smallerChild);</span>
+<span id="cb34-13"><a></a>    i = smallerChild;</span>
+<span id="cb34-14"><a></a>  }</span>
+<span id="cb34-15"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="minheap-pop" class="slide level2">
 <h2>MinHeap – pop</h2>
-<div class="sourceCode" id="cb31"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb31-1"><a></a>public T pop() {</span>
-<span id="cb31-2"><a></a>  if (isEmpty()) throw new IllegalStateException(&quot;Heap is empty&quot;);</span>
-<span id="cb31-3"><a></a>  T min = data[0];</span>
-<span id="cb31-4"><a></a>  data[0] = data[length - 1];  // move last element to root</span>
-<span id="cb31-5"><a></a>  length--;</span>
-<span id="cb31-6"><a></a>  data[length] = null;         // remove stale reference to the old last element</span>
-<span id="cb31-7"><a></a>  bubbleDown(0);               // restore heap property</span>
-<span id="cb31-8"><a></a>  return min;</span>
-<span id="cb31-9"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb35-1"><a></a>public T pop() {</span>
+<span id="cb35-2"><a></a>  if (isEmpty()) throw new IllegalStateException(&quot;Heap is empty&quot;);</span>
+<span id="cb35-3"><a></a>  T min = data[0];</span>
+<span id="cb35-4"><a></a>  data[0] = data[length - 1];  // move last element to root</span>
+<span id="cb35-5"><a></a>  length--;</span>
+<span id="cb35-6"><a></a>  data[length] = null;         // remove stale reference to the old last element</span>
+<span id="cb35-7"><a></a>  bubbleDown(0);               // restore heap property</span>
+<span id="cb35-8"><a></a>  return min;</span>
+<span id="cb35-9"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="looking-back" class="slide level2">
 <h2>Looking back</h2>
