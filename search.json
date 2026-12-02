@@ -7915,5 +7915,12 @@
     "title": "CSCI 1913 - Introduction to Algorithms, Data Structures, and Program Development",
     "section": "Module 13",
     "text": "Module 13\nBy the end of this module you will be able to:\n\nDefine a stack and a queue and describe the core principle governing each:\n\nStack: Last In First Out (LIFO)\nQueue: First In First Out (FIFO)\n\nIdentify real-world examples that model stack and queue behavior\nDefine and explain the purpose of each core stack operation: push, pop, peek, and isEmpty\nExplain the time complexity of each stack operation and justify why they are \\(O(1)\\)\nIdentify and handle edge cases such as popping from an empty stack (stack underflow)\nDefine and explain the purpose of each core queue operation: enqueue, dequeue, peek, and isEmpty\nImplement a queue in Java using either an array or a linked list as the underlying data structure\nExplain the time complexity of each queue operation and justify why they are \\(O(1)\\)\nIdentify and handle edge cases such as dequeuing from an empty queue (queue underflow)\nCompare the implementation of stacks and queues using arrays versus linked lists, identifying trade-offs in each approach\nExplain how the choice of underlying data structure affects the efficiency and complexity of stack and queue operations\nRecognize that stacks and queues are abstract data types (ADTs) whose behavior is independent of their underlying implementation\nDetermine the time complexity of stack and queue operations for both array-based and linked-list-based implementations\nSelect the appropriate data structure (stack, queue, array, or linked list) for a given problem and justify the choice\n\n\nSlides\n\nStacks and Queues"
+  },
+  {
+    "objectID": "slides/slides-11-01.html#student-rating-of-teaching",
+    "href": "slides/slides-11-01.html#student-rating-of-teaching",
+    "title": "Heap",
+    "section": "Student Rating of Teaching",
+    "text": "Student Rating of Teaching\nPlease complete this course+instructor ratings. Link can be found on canvas (under announcements).\nI appreciate your time and attention - your honest and constructive feedback will help me improve the course in the future."
   }
 ]
