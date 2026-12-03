@@ -7410,7 +7410,7 @@
     "href": "slides/slides-12-01.html#map",
     "title": "Map",
     "section": "Map",
-    "text": "Map\n\nmap, dictionary, associative array, or hash table\ndata structure that stores key-value pairs\nallows for efficient look up of a value by its associated key\n\nA map lets you use any type as the “index” - strings, objects, whatever you want. We call these keys instead of indices, and what you store are values."
+    "text": "Map\n\nmap, dictionary, associative array, or hash table\ndata structure that stores key-value pairs\nallows for efficient look up of a value by its associated key\nkeys can be any type (not just ints) – strings, objects, whatever you want\nwe store values under keys (instead of under integer indices)"
   },
   {
     "objectID": "slides/slides-12-01.html#why-maps-matter",
@@ -7424,28 +7424,28 @@
     "href": "slides/slides-12-01.html#limitations",
     "title": "Map",
     "section": "Limitations",
-    "text": "Limitations\n\nMap keys must be immutable\nKeys should be evenly distributed to minimize collisions"
+    "text": "Limitations\n\nKeys must not change while they are in the map\n\nchanging a key means the map can no longer find it\n\n(Hash tables) Key hash codes should be evenly distributed to minimize collisions"
   },
   {
     "objectID": "slides/slides-12-01.html#implementation",
     "href": "slides/slides-12-01.html#implementation",
     "title": "Map",
     "section": "Implementation",
-    "text": "Implementation\n\nArray – map integer keys directly as an array index, \\(O(1)\\)\nTwo arrays of same size (sorted/unsorted) – one holds the keys, another the values\nBinary Search Trees – \\(O(\\log n)\\) – iterate through keys in order\n\nHash Tables are the most popular implementation of Map"
+    "text": "Implementation\n\nArray – map integer keys directly as an array index, \\(O(1)\\)\nTwo arrays of same size (sorted/unsorted) – one holds the keys, another the values\nBalanced Binary Search Trees – \\(O(\\log n)\\) – iterate through keys in order\n\nHash Tables are the most popular implementation of Map"
   },
   {
     "objectID": "slides/slides-12-01.html#implementation-1",
     "href": "slides/slides-12-01.html#implementation-1",
     "title": "Map",
     "section": "Implementation",
-    "text": "Implementation\n\nArrays are good at read/write given an index\nArrays are bad are “rearranging” (add/remove)\nArray search is slow when not sorted\nBST are good enough for all operations \\(O(\\log n)\\)"
+    "text": "Implementation\n\nArrays are good at read/write given an index\nArrays are bad at “rearranging” (add/remove)\nArray search is slow when not sorted\nBalanced BSTs are good enough for all operations \\(O(\\log n)\\) (an unbalanced BST can degrade to \\(O(n)\\))"
   },
   {
     "objectID": "slides/slides-12-01.html#runtime",
     "href": "slides/slides-12-01.html#runtime",
     "title": "Map",
     "section": "Runtime",
-    "text": "Runtime\n\n\n\n\n\n\n\n\n\n\n\nadd\nget\nremove\nsearch\n\n\n\n\nunsorted array\n\\(O(n)\\)\n\\(O(1)\\)\n\\(O(n)\\)\n\\(O(n)\\)\n\n\nsorted array\n\\(O(n)\\)\n\\(O(1)\\)\n\\(O(n)\\)\n\\(O(\\log n)\\)\n\n\nbinary search tree\n\\(O(\\log n)\\)\n\\(O(\\log n)\\)\n\\(O(\\log n)\\)\n\\(O(\\log n)\\)\n\n\nhash tables\n\\(O(1)\\)\n\\(O(1)\\)\n\\(O(1)\\)\n\\(O(1)\\)"
+    "text": "Runtime\n\n\n\n\nput\nget(key)\nremove\n\n\n\n\nunsorted array\n\\(O(n)\\)*\n\\(O(n)\\)**\n\\(O(n)\\)\n\n\nsorted array\n\\(O(n)\\)\n\\(O(\\log n)\\)\n\\(O(n)\\)\n\n\nbalanced BST\n\\(O(\\log n)\\)\n\\(O(\\log n)\\)\n\\(O(\\log n)\\)\n\n\nhash table\n\\(O(1)\\)\n\\(O(1)\\)\n\\(O(1)\\)\n\n\n\n* appending is \\(O(1)\\), but we first have to check whether the key already exists\n** get(index) is \\(O(1)\\), but we first have to find the key\nHash table worst case is \\(O(n)\\) (when many keys collide)"
   },
   {
     "objectID": "slides/slides-12-02.html",
@@ -7466,56 +7466,56 @@
     "href": "slides/slides-12-02.html#hash-definition",
     "title": "Hash Table",
     "section": "Hash – definition",
-    "text": "Hash – definition\n\nto “hash” something is to summarize it\na hash function calculates a key (which indicates where the value is)\nit always calculates the same key for the same value\nO(1) average-case performance"
+    "text": "Hash – definition\n\nto “hash” something is to summarize it\na hash function computes a hash code from the key (which tells us where the value goes)\nit always computes the same hash code for the same key\nO(1) performance (with minimal collisions)"
   },
   {
     "objectID": "slides/slides-12-02.html#rules-of-hashing",
     "href": "slides/slides-12-02.html#rules-of-hashing",
     "title": "Hash Table",
     "section": "Rules of hashing",
-    "text": "Rules of hashing\n\nHashing something should be pretty fast\nThe “hash” does not need to be reversible\nThe “hash” should be repeatable/reliable\nThe “hash” should avoid repeated keys (collisions)"
+    "text": "Rules of hashing\n\nHashing something should be pretty fast\nThe “hash” does not need to be reversible (no need to compute a key from a hash code, this is good for security)\nThe “hash” should be repeatable/reliable (same hash code should be generated for the same key)\nThe “hash” should avoid giving different keys the same hash code (collisions)"
   },
   {
     "objectID": "slides/slides-12-02.html#types-of-hashes",
     "href": "slides/slides-12-02.html#types-of-hashes",
     "title": "Hash Table",
     "section": "Types of hashes",
-    "text": "Types of hashes\n\nhasmaps\n\nnumbers should look like they were assigned randomly\n\ncryptography\n\nshould be really hard to use backwards\nshould be really hard to make collisions"
+    "text": "Types of hashes\n\nhash maps: hash codes should look like they were assigned randomly\ncryptography: should be really hard to use backwards"
   },
   {
     "objectID": "slides/slides-12-02.html#the-hash-function",
     "href": "slides/slides-12-02.html#the-hash-function",
     "title": "Hash Table",
     "section": "The hash function",
-    "text": "The hash function\n\nThe hash function is our “organizer” (it tells us where things go)\n\nSimple example:\n\nWrite a function to compute a hash code for lowercase alphabetic English caracters (a-z). The function returns integers from 0 to 25, with each char getting a different int. The function returns a wild card for not lowercase alphabetic English chars."
+    "text": "The hash function\n\nThe hash function is our “organizer” (it tells us where things go)\n\nSimple example:\n\nWrite a function to compute a hash code for English letters (a-z, case-insensitive). The function returns integers from 0 to 25, with each letter getting a different int. The function returns -1 for any other character."
   },
   {
     "objectID": "slides/slides-12-02.html#minimal-perfect-hash-function",
     "href": "slides/slides-12-02.html#minimal-perfect-hash-function",
     "title": "Hash Table",
     "section": "Minimal Perfect Hash function",
-    "text": "Minimal Perfect Hash function\n\nhash function maps a specific set of \\(n\\) keys to exactly \\(n\\) consecutive integer values\ninteger values are typically 0 to n-1\nno collisions (perfect hash functions are collision free)\nno unused slots (no gaps, key can be used directly as index in array)"
+    "text": "Minimal Perfect Hash function\n\nhash function maps a specific set of \\(n\\) keys to exactly \\(n\\) consecutive integer values\ninteger values are typically 0 to n-1\nno collisions (perfect hash functions are collision free)\nno unused slots (no gaps, hash value can be used directly as index in array)"
   },
   {
     "objectID": "slides/slides-12-02.html#minimal-perfect-hash-function-1",
     "href": "slides/slides-12-02.html#minimal-perfect-hash-function-1",
     "title": "Hash Table",
     "section": "Minimal Perfect Hash function",
-    "text": "Minimal Perfect Hash function\n\nhash – if \\(x == y\\) then \\(h(x) == h(y)\\)\nperfect – if \\(h(x) == h(y)\\) then \\(x == y\\)\nminimal – only uses numbers \\(0\\) to \\((n−1)\\)"
+    "text": "Minimal Perfect Hash function\n\nhash – if \\(x == y\\) then \\(h(x) == h(y)\\)\n\nthe same key results in the same hash code\n\nperfect – if \\(h(x) == h(y)\\) then \\(x == y\\)\n\nfor each computed hash code that is the same, the key that generated them is also the same\n\nminimal – only uses numbers \\(0\\) to \\((n−1)\\)"
   },
   {
     "objectID": "slides/slides-12-02.html#minimal-perfect-hash-function-2",
     "href": "slides/slides-12-02.html#minimal-perfect-hash-function-2",
     "title": "Hash Table",
     "section": "Minimal Perfect Hash function",
-    "text": "Minimal Perfect Hash function\n\nWrite a function to compute a hash code for lowercase alphabetic English caracters (a-z). The function returns integers from 0 to 25, with each char getting a different int. The function returns a wild card for not lowercase alphabetic English chars."
+    "text": "Minimal Perfect Hash function\n\nWrite a function to compute a hash code for English letters (a-z, case-insensitive). The function returns integers from 0 to 25, with each letter getting a different int. The function returns -1 for any other character."
   },
   {
     "objectID": "slides/slides-12-02.html#general-algorithm",
     "href": "slides/slides-12-02.html#general-algorithm",
     "title": "Hash Table",
     "section": "General algorithm",
-    "text": "General algorithm\nMinimal Perfect Hash function \\(h(key)\\)\n\nData: store an array (of appropriate length) named values\nvoid put(key, value) – values[\\(h(key)\\)] = value\nboolean contains(key) – return values[\\(h(key)\\)] != null\nint get(key) – return values[\\(h(key)\\)]\nvoid remove(key) – values[\\(h(key)\\)] = null"
+    "text": "General algorithm\nMinimal Perfect Hash function \\(h(key)\\)\n\nData: store an array (of appropriate length) named data\nvoid put(key, value) – data[\\(h(key)\\)] = value\nboolean contains(key) – return data[\\(h(key)\\)] != null\nV get(key) – return data[\\(h(key)\\)]\nvoid remove(key) – data[\\(h(key)\\)] = null"
   },
   {
     "objectID": "slides/slides-12-02.html#hash-generic-interface",
@@ -7529,14 +7529,14 @@
     "href": "slides/slides-12-02.html#charhash",
     "title": "Hash Table",
     "section": "CharHash",
-    "text": "CharHash\nHere’s the skeleton code for CharHash:\npublic class CharHash implements Hash&lt;Character, Integer&gt;{\n    public void put(Character key, Integer value) {}\n    public boolean contains(Character key) {return false;}\n    public Integer get(Character key) {return 0;}\n    public void remove(Character key){}\n} \nWhat instance variables and helper methods do we need?\n\nOur hash table is an array of integers, size of 25\nMethod to get an index from a character"
+    "text": "CharHash\nHere’s the skeleton code for CharHash:\npublic class CharHash implements Hash&lt;Character, Integer&gt;{\n    public void put(Character key, Integer value) {}\n    public boolean contains(Character key) {return false;}\n    public Integer get(Character key) {return 0;}\n    public void remove(Character key){}\n} \nWhat instance variables and helper methods do we need?\n\nOur hash table is an Integer[] array of size 26 (null means empty)\nMethod to get an index from a character"
   },
   {
     "objectID": "slides/slides-12-02.html#the-hash-function-1",
     "href": "slides/slides-12-02.html#the-hash-function-1",
     "title": "Hash Table",
     "section": "The hash function",
-    "text": "The hash function\npublic int getIndex(char c) {\n  c = Character.toLowerCase(c);\n  int hash = (int) c - 97;\n  if (hash &lt; 0 || hash &gt; 25) return -1;\n  return hash;\n}"
+    "text": "The hash function\nprivate int getIndex(char c) {\n  c = Character.toLowerCase(c);\n  int hash = c - 'a';\n  if (hash &lt; 0 || hash &gt; 25) return -1;\n  return hash;\n}"
   },
   {
     "objectID": "slides/slides-12-02.html#gradescope-submission",
@@ -7550,21 +7550,21 @@
     "href": "slides/slides-12-02.html#implementation",
     "title": "Hash Table",
     "section": "Implementation",
-    "text": "Implementation\npublic class CharHash implements Hash&lt;Character, Integer&gt;{\n    private Integer[] table = new Integer[26]; // initial values are null\n\n    private int getIndex(char c) {\n        c = Character.toLowerCase(c);\n        int hash = (int) c - 97;\n        if (hash &lt; 0 || hash &gt; 25) return -1;\n        return hash;\n    }\n\n    public void put(Character key, Integer value) {\n        int index = getIndex(key);\n        if (index &gt;= 0) table[index] = value;\n    }\n\n    public boolean contains(Character key) {\n        int index = getIndex(key);\n        if (index &gt;= 0) return table[index] != null;\n        return false;\n    }\n\n    public Integer get(Character key) {\n        int index = getIndex(key);\n        if (index &gt;= 0) return table[index];\n        return null;\n    }\n\n    public void remove(Character key){\n        int index = getIndex(key);\n        if (index &gt;= 0) table[index] = null;\n    }\n\n    public String toString() {\n        String out = \"\";\n        for (int i=0;i&lt;26;i++)\n            if (table[i] != null) {\n                char c = (char) (97+i);\n                out += c + \" -- \" + table[i] + \"\\n\";\n            }\n        return out.trim();\n    }\n}"
+    "text": "Implementation\npublic class CharHash implements Hash&lt;Character, Integer&gt;{\n    private Integer[] table = new Integer[26]; // initial values are null\n\n    private int getIndex(char c) {\n        c = Character.toLowerCase(c);\n        int hash = c - 'a';\n        if (hash &lt; 0 || hash &gt; 25) return -1;\n        return hash;\n    }\n\n    public void put(Character key, Integer value) {\n        int index = getIndex(key);\n        if (index &gt;= 0) table[index] = value;\n    }\n\n    public boolean contains(Character key) {\n        int index = getIndex(key);\n        if (index &gt;= 0) return table[index] != null;\n        return false;\n    }\n\n    public Integer get(Character key) {\n        int index = getIndex(key);\n        if (index &gt;= 0) return table[index];\n        return null;\n    }\n\n    public void remove(Character key){\n        int index = getIndex(key);\n        if (index &gt;= 0) table[index] = null;\n    }\n\n    public String toString() {\n        String out = \"\";\n        for (int i=0;i&lt;26;i++)\n            if (table[i] != null) {\n                char c = (char) ('a' + i);\n                out += c + \" -- \" + table[i] + \"\\n\";\n            }\n        return out.trim();\n    }\n}"
   },
   {
     "objectID": "slides/slides-12-02.html#minimal-perfect-hash-function-3",
     "href": "slides/slides-12-02.html#minimal-perfect-hash-function-3",
     "title": "Hash Table",
     "section": "Minimal Perfect Hash function",
-    "text": "Minimal Perfect Hash function\nAdvantages:\n\nsimple code\nfast\n\nDisadvantages:\n\nhard to find a set of values that works\ninflexible (item set is fixed)\nlarge item sets may be wasteful\n\nExample: As of Unicode version 18.0, there are 394,194 assigned characters"
+    "text": "Minimal Perfect Hash function\nAdvantages:\n\nsimple code\nfast\n\nDisadvantages:\n\nhard to find a set of values that works\ninflexible (item set is fixed)\nlarge item sets may be wasteful\n\nExample: Unicode has ~1.1 million possible code points (~160,000 assigned characters)"
   },
   {
     "objectID": "slides/slides-12-02.html#hash-functions",
     "href": "slides/slides-12-02.html#hash-functions",
     "title": "Hash Table",
     "section": "Hash functions",
-    "text": "Hash functions\nConstraints:\n\nhash function needs to return same key for the same value\n\nif X.equals(y) then X.hashCode() == Y.hashCode()\nobject doesn’t change - hashCode doesn’t change\n\nto be fast, hash collisions need to be avoided (hard to mathematically formalize this in general case)\n(As much as possible) if !X.equals(y) then X.hashCode() != Y.hashCode()"
+    "text": "Hash functions\nConstraints:\n\nhash function needs to return the same hash code for the same key\n\nif x.equals(y) then x.hashCode() == y.hashCode()\nobject doesn’t change - hashCode doesn’t change\n\nto be fast, hash collisions need to be avoided (hard to mathematically formalize this in general case)\n(As much as possible) if !x.equals(y) then x.hashCode() != y.hashCode()"
   },
   {
     "objectID": "slides/slides-12-02.html#imperfect-hash-functions",
@@ -7585,14 +7585,14 @@
     "href": "slides/slides-12-02.html#simple-example-1",
     "title": "Hash Table",
     "section": "Simple example",
-    "text": "Simple example\nHere’s a hash function in java:\npublic class Hash {\n    int tableSize;\n\n    public Hash(int size) {\n        tableSize = size;\n    }\n\n    public int getHash(int value) {\n        return Math.abs(value % tableSize);\n    }\n}\n\nHow many collisions would we get?\n\nTable size: 10\n0 - 1   1 - 7   2 - 3   3 - 5   4 - 1 \n5 - 4   6 - 2   7 - 7   8 - 6   9 - 3"
+    "text": "Simple example\nHere’s a hash function in java:\npublic class ModHash {\n    int tableSize;\n\n    public ModHash(int size) {\n        tableSize = size;\n    }\n\n    public int getHash(int key) {\n        return Math.abs(key % tableSize);\n    }\n}\n\nHow many collisions would we get?\n\nTable size: 10\n0 - 1   1 - 7   2 - 3   3 - 5   4 - 1 \n5 - 4   6 - 2   7 - 7   8 - 6   9 - 3"
   },
   {
     "objectID": "slides/slides-12-02.html#simple-example-testing",
     "href": "slides/slides-12-02.html#simple-example-testing",
     "title": "Hash Table",
     "section": "Simple example – testing",
-    "text": "Simple example – testing\nint[] values = new int[]{37, 7, 73, 77, 11, 68, 50, 66, 19, 4, 1, 18, 76, 71,\n  31, 45, 12, 25, 49, 53, 69, 87, 41, 2, 43, 23, 62, 38, 47, 51, 55, 65, 58, \n  91, 17, 63, 27, 88, 48};\n\nint size = 20;\nHash hash = new Hash(size);\n\nint[] indices = new int[size];\nfor (int v : values) {\n  indices[hash.getHash(v)] += 1;\n}\n\nfor (int i=0; i&lt;size; i++) {\n  System.out.println(i + \" - \" + indices[i] );\n}"
+    "text": "Simple example – testing\nint[] values = new int[]{37, 7, 73, 77, 11, 68, 50, 66, 19, 4, 1, 18, 76, 71,\n  31, 45, 12, 25, 49, 53, 69, 87, 41, 2, 43, 23, 62, 38, 47, 51, 55, 65, 58, \n  91, 17, 63, 27, 88, 48};\n\nint size = 20;\nModHash hash = new ModHash(size);\n\nint[] indices = new int[size];\nfor (int v : values) {\n  indices[hash.getHash(v)] += 1;\n}\n\nfor (int i=0; i&lt;size; i++) {\n  System.out.println(i + \" - \" + indices[i] );\n}"
   },
   {
     "objectID": "slides/slides-12-02.html#what-does-claude-say",
@@ -7606,70 +7606,70 @@
     "href": "slides/slides-12-02.html#what-does-claude-say-1",
     "title": "Hash Table",
     "section": "What does Claude say?",
-    "text": "What does Claude say?\nClaude claims this works well for any table size:\n\nh(k) = ⌊m × (k × A mod 1)⌋\nUsing A ≈ 0.6180339887 (golden ratio constant) with m = 64\n\n\nDoes this work well?"
+    "text": "What does Claude say?\nClaude claims this works well for any table size:\n\nh(k) = ⌊m × (k × A mod 1)⌋\nUsing A = (√5 − 1)/2 ≈ 0.6180339887 (1/φ, the inverse of the golden ratio) with m = 64\n\n\nDoes this work well?"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise",
     "href": "slides/slides-12-02.html#exercise",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nConsider an initially empty hash table \\(H\\) of size 15, designed to store integer keys. The hash function is defined as:\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: -524, 16, 322, -15, 78, -212"
+    "text": "Exercise\nConsider an initially empty hash table \\(H\\) of size 15, designed to store integer keys. The hash function is defined as:\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: -524, 16, 322, -15, 78, -212"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise-1",
     "href": "slides/slides-12-02.html#exercise-1",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: -524, 16, 322, -15, 78, -212\n\n\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n 7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n11\n\n\n 12\n\n\n13\n\n\n14"
+    "text": "Exercise\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: -524, 16, 322, -15, 78, -212\n\n\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n 7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n11\n\n\n 12\n\n\n13\n\n\n14"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise-2",
     "href": "slides/slides-12-02.html#exercise-2",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: -524, 16, 322, -15, 78, -212\n\n-524 % 15 = -14 (Java doesn’t use the mathematical definition)\n⌊-14⌋ = 14\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n 7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
+    "text": "Exercise\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: -524, 16, 322, -15, 78, -212\n\n-524 % 15 = -14 (Java’s % keeps the sign, mathematical mod)\n|-14| = 14\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n 7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise-3",
     "href": "slides/slides-12-02.html#exercise-3",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: 16, 322, -15, 78, -212\n\n16 % 15 = 1\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n 7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n    \n\n\n16\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
+    "text": "Exercise\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: 16, 322, -15, 78, -212\n\n16 % 15 = 1\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n 7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n    \n\n\n16\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise-4",
     "href": "slides/slides-12-02.html#exercise-4",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: 322, -15, 78, -212\n\n322 % 15 = 7\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n  7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n    \n\n\n16\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
+    "text": "Exercise\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: 322, -15, 78, -212\n\n322 % 15 = 7\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n  7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n    \n\n\n16\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise-5",
     "href": "slides/slides-12-02.html#exercise-5",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: -15, 78, -212\n\n-15 % 15 = 0\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n   7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n-15\n\n\n16\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
+    "text": "Exercise\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: -15, 78, -212\n\n-15 % 15 = 0\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n   7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n-15\n\n\n16\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise-6",
     "href": "slides/slides-12-02.html#exercise-6",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: 78, -212\n\n78 % 15 = 3\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n   7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n-15\n\n\n16\n\n\n    \n\n\n78\n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
+    "text": "Exercise\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: 78, -212\n\n78 % 15 = 3\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n 2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n   7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n-15\n\n\n16\n\n\n    \n\n\n78\n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise-7",
     "href": "slides/slides-12-02.html#exercise-7",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: -212\n\n⌊-212 % 15⌋ = 2\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n   2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n   7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n-15\n\n\n16\n\n\n212\n\n\n78\n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
+    "text": "Exercise\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: -212\n\n-212 % 15 = -2, so |-2| = 2\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n   2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n   7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n-15\n\n\n16\n\n\n-212\n\n\n78\n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524"
   },
   {
     "objectID": "slides/slides-12-02.html#exercise-8",
     "href": "slides/slides-12-02.html#exercise-8",
     "title": "Hash Table",
     "section": "Exercise",
-    "text": "Exercise\nhash(k) = ⌊k mod length(\\(H\\))⌋\nInsert the following sequence of keys in the given order: -212\n\n⌊-212 % 15⌋ = 2\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n   2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n   7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n-15\n\n\n16\n\n\n212\n\n\n78\n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524\n\n\n\n\n\nWhat if the next value to be stored is 120?"
+    "text": "Exercise\nhash(k) = |k % length(\\(H\\))| (Java %, then absolute value)\nInsert the following sequence of keys in the given order: -212\n\n-212 % 15 = -2, so |-2| = 2\n\n\n\n\n\n 0 \n\n\n 1 \n\n\n   2 \n\n\n 3 \n\n\n 4 \n\n\n 5 \n\n\n 6 \n\n\n   7 \n\n\n 8 \n\n\n 9 \n\n\n 10\n\n\n 11\n\n\n 12\n\n\n 13\n\n\n 14\n\n\n\n\n\n\n\n\n-15\n\n\n16\n\n\n-212\n\n\n78\n\n\n    \n\n\n    \n\n\n    \n\n\n322\n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n    \n\n\n-524\n\n\n\n\n\nWhat if the next value to be stored is 120?\n\n120 % 15 = 0 – slot 0 is already taken by -15: collision!"
   },
   {
     "objectID": "slides/slides-12-02.html#imperfect-hash-functions-1",
@@ -7683,14 +7683,14 @@
     "href": "slides/slides-12-02.html#hash-code-range-problem",
     "title": "Hash Table",
     "section": "Hash code range problem",
-    "text": "Hash code range problem\nWe compute index from hashcode as follows:\nint index = abs(hashCode % tableSize)\n\nmodulo will re-map the code to 0 to tableSize-1 range\nif hashCode is negative - modulo is negative - use absolute value to fix"
+    "text": "Hash code range problem\nWe compute index from a key as follows:\nint index = abs(key % tableSize)\n\nmodulo will re-map the code to 0 to tableSize-1 range\nif key is negative - modulo is negative - use absolute value to fix\n\nside effect: k and -k land in the same slot\nalternative: Math.floorMod(key, tableSize) (always 0 to tableSize-1)\n-10 % 3 is evaluated to -1 while Math.floorMod(-10, 3) evaluates to 2 (\\(-4 * 3 + 2 = -10\\))"
   },
   {
     "objectID": "slides/slides-12-02.html#hash-code-range-problem-1",
     "href": "slides/slides-12-02.html#hash-code-range-problem-1",
     "title": "Hash Table",
     "section": "Hash code range problem",
-    "text": "Hash code range problem\nWe compute index from hashcode as follows:\nint index = abs(hashCode % tableSize)\nConsequences:\n\nIndex is based on table size and data:\n\nAny time we change table size, everything gets a new index\n\nThis may cause collisions in an otherwise perfect hash code"
+    "text": "Hash code range problem\nWe compute index from a key as follows:\nint index = abs(key % tableSize)\nConsequences:\n\nIndex is based on table size and data:\n\nAny time we change table size, everything gets a new index\n\nThis may cause collisions in an otherwise perfect hash code"
   },
   {
     "objectID": "slides/slides-12-02.html#the-collision-problem",
@@ -7725,28 +7725,28 @@
     "href": "slides/slides-12-02.html#chaining-1",
     "title": "Hash Table",
     "section": "Chaining",
-    "text": "Chaining\n\nFinding bucket → O(1)\nBuckets are often O(bucketN)\nKeep buckets small and all is good."
+    "text": "Chaining\n\nFinding bucket → O(1)\nSearching a bucket is O(bucket size)\nKeep buckets small and all is good."
   },
   {
     "objectID": "slides/slides-12-02.html#bucket-choices",
     "href": "slides/slides-12-02.html#bucket-choices",
     "title": "Hash Table",
     "section": "Bucket Choices",
-    "text": "Bucket Choices\n\nparallel array map - most buckets have 0 to 1 element - waste of space\nassociation list (linked chain) - great memory savings on empty buckets\nbinary search tree - faster search, more key requirements"
+    "text": "Bucket Choices\n\nparallel array map - most buckets have 0 to 1 element - waste of space\nassociation list (linked chain) - great memory savings on empty buckets\nbinary search tree - faster search"
   },
   {
     "objectID": "slides/slides-12-02.html#writing-a-good-hash-function",
     "href": "slides/slides-12-02.html#writing-a-good-hash-function",
     "title": "Hash Table",
     "section": "Writing a good hash function",
-    "text": "Writing a good hash function\n\nThe same value must always produce the same hash code\nHash codes should be spread evenly across the output space\nThe hash function should be fast to compute\nA good hash function makes collisions rare\n(cryptographic) Given a hash, it should be computationally infeasible to find any input that produces it"
+    "text": "Writing a good hash function\n\nThe same key must always produce the same hash code\nHash codes should be spread evenly across the output space\nThe hash function should be fast to compute\nA good hash function makes collisions rare"
   },
   {
     "objectID": "slides/slides-12-02.html#load-factor",
     "href": "slides/slides-12-02.html#load-factor",
     "title": "Hash Table",
     "section": "Load Factor",
-    "text": "Load Factor\nλ – the “load factor”, n current size of key set, k current size of table\nλ = n / k\n\nλ &lt; 1 array is sparse\nλ == 1 array probably still sparse\nλ &gt; 1 more items than array – buckets are getting full"
+    "text": "Load Factor\n\nλ – the “load factor”,\nn current number of keys, m current size of table\n\nλ = n / m\n\nChaining: λ can be &gt; 1 (more items than slots – buckets get long)\n\nλ ≤ 1 – most buckets have 0 or 1 items\n\nOpen addressing: λ can never be &gt; 1 (one item per slot)\n\nλ == 1 means the table is completely full – keep λ below ~0.7"
   },
   {
     "objectID": "slides/slides-12-02.html#load-factor-exercise",
@@ -7760,7 +7760,7 @@
     "href": "slides/slides-12-02.html#load-factor-exercise-1",
     "title": "Hash Table",
     "section": "Load Factor – exercise",
-    "text": "Load Factor – exercise\nFor one of our previous exercises, we had 39 values to store (n). What would be the load factor λ for different table sizes?\n\nλ = 39/10 = 3.9\nλ = 39/20 = 1.95\nλ = 39/50 = 0.78"
+    "text": "Load Factor – exercise\nFor one of our previous exercises, we had 39 values to store (n). What would be the load factor λ for different table sizes?\n\nλ = 39/10 = 3.9\nλ = 39/20 = 1.95\nλ = 39/50 = 0.78\n\n(λ &gt; 1 is only possible with chaining)"
   },
   {
     "objectID": "slides/slides-12-02.html#rehashing-growing-the-table-size",
@@ -7781,7 +7781,7 @@
     "href": "slides/slides-12-02.html#rehashing-growing-the-table-size-2",
     "title": "Hash Table",
     "section": "Rehashing – growing the table size",
-    "text": "Rehashing – growing the table size\nHow?\n\nMake new bigger array\n\nDO NOT: copy position to position\nre-compute index for each element:\n\nindex = hash % tableSize\nhash doesn’t change\ntablesize does"
+    "text": "Rehashing – growing the table size\nHow?\n\nMake new bigger array\n\nDO NOT: copy position to position\nre-compute index for each element:\n\nindex = abs(key % tableSize)\nhash doesn’t change\ntablesize does"
   },
   {
     "objectID": "slides/slides-12-02.html#hashing-load-factor-rehashing",
@@ -7830,7 +7830,7 @@
     "href": "slides/slides-12-02.html#solution",
     "title": "Hash Table",
     "section": "Solution",
-    "text": "Solution\npublic class WordHash {\n    private String[] table;\n    private int tableSize = 70000;\n    private int count;\n\n    public WordHash() {\n        table = new String[tableSize];\n        count = 0;\n    }\n\n    /**\n     * Hash function\n     * @param word is a string, a word in English\n     * @return an index, which is an int between 0 and tableSize-1\n     */\n    private int getIndex(String word) {\n        int total = 0;\n        for (char c : word.toCharArray()) { // is this still O(1)?\n            total += (int) c;\n        }\n        return (total * 997) % tableSize;\n    }\n\n    public void put(String word) {\n        int index = getIndex(word);\n        while (table[index] != null) {\n            index++;\n            if (index == tableSize -1) index = 0;\n        }\n        table[index] = word;\n        count++;\n        if (load() &gt; 0.7) expandArray();\n    }\n\n    public boolean contains(String word) {\n        int index = getIndex(word);\n        while (table[index]!= null && !table[index].equals(word)) {\n            index++;\n            if (index == tableSize-1) index = 0;\n        }\n        if (table[index] == null) return false;\n        return true;\n    }\n\n    private int whereToPut(String word, String[] newTable) {\n        int index = getIndex(word);\n        while (newTable[index] != null) {\n            index++;\n            if (index == tableSize-1) index = 0;\n        }\n        return index;\n    }\n\n    private void expandArray() {\n        tableSize *= 2;\n        String[] newTable = new String[tableSize];\n        for (String word : table) {\n          newTable[whereToPut(word, newTable)] = word;\n        }\n        table = newTable;\n    }\n\n    public double load() {\n        return (double) count / (double) tableSize;\n    }\n\n    @Override\n    public String toString() {\n        String retVal = \"\";\n        for (int i=0; i &lt; tableSize; i++) {\n            if (table[i] != null) retVal += i + \" - \" + table[i] + \"\\n\";\n        }\n        return retVal.trim();\n    }\n}"
+    "text": "Solution\npublic class WordHash {\n    private String[] table;\n    private int tableSize = 70000;\n    private int count;\n\n    public WordHash() {\n        table = new String[tableSize];\n        count = 0;\n    }\n\n    /**\n     * Hash function\n     * @param word is a string, a word in English\n     * @return an index, which is an int between 0 and tableSize-1\n     */\n    private int getIndex(String word) {\n        int total = 0;\n        for (char c : word.toCharArray()) { // is this still O(1)?\n            // multiplying by 31 makes order matter (\"cat\" != \"act\");\n            // a plain sum would make all anagrams collide\n            total = 31 * total + c;\n        }\n        // total may overflow and become negative; floorMod keeps it in range\n        return Math.floorMod(total, tableSize);\n    }\n\n    public void put(String word) {\n        int index = getIndex(word);\n        while (table[index] != null) {\n            if (table[index].equals(word)) return; // already stored\n            index = (index + 1) % tableSize;       // wrap around\n        }\n        table[index] = word;\n        count++;\n        if (load() &gt; 0.7) expandArray();\n    }\n\n    public boolean contains(String word) {\n        int index = getIndex(word);\n        while (table[index] != null && !table[index].equals(word)) {\n            index = (index + 1) % tableSize;\n        }\n        return table[index] != null;\n    }\n\n    private int whereToPut(String word, String[] newTable) {\n        int index = getIndex(word);\n        while (newTable[index] != null) {\n            index = (index + 1) % tableSize;\n        }\n        return index;\n    }\n\n    private void expandArray() {\n        String[] oldTable = table;\n        tableSize *= 2;\n        String[] newTable = new String[tableSize];\n        for (String word : oldTable) {\n            if (word != null) {                    // skip empty slots\n                newTable[whereToPut(word, newTable)] = word;\n            }\n        }\n        table = newTable;\n    }\n\n    public double load() {\n        return (double) count / (double) tableSize;\n    }\n\n    @Override\n    public String toString() {\n        String retVal = \"\";\n        for (int i=0; i &lt; tableSize; i++) {\n            if (table[i] != null) retVal += i + \" - \" + table[i] + \"\\n\";\n        }\n        return retVal.trim();\n    }\n}"
   },
   {
     "objectID": "index.html#slides-11",
@@ -8048,5 +8048,12 @@
     "title": "Fall 2026 Final Exam Practice Key",
     "section": "3.1 Heap",
     "text": "3.1 Heap\nFor the questions below, you are to draw the heap tree and the corresponding array.\n\nDraw a max-heap (tree and array) which has the following values inserted in the following order: 32, 15, 6, 25, 21, 31, 7, 18, 35\n\n         Array: [35, 32, 31, 25, 21, 6, 7, 15, 18]\n\n\n\n\n\n\n\nBST\n\n\n\n35\n\n35\n\n\n\n32\n\n32\n\n\n\n35--32\n\n\n\n\n31\n\n31\n\n\n\n35--31\n\n\n\n\n25\n\n25\n\n\n\n32--25\n\n\n\n\n21\n\n21\n\n\n\n32--21\n\n\n\n\n6\n\n6\n\n\n\n31--6\n\n\n\n\n7\n\n7\n\n\n\n31--7\n\n\n\n\n15\n\n15\n\n\n\n25--15\n\n\n\n\n18\n\n18\n\n\n\n25--18\n\n\n\n\n\n\n\n\n\n\nWhat would the max-heap from part (a) look like after pop()?\n\n         Array: [32, 25, 31, 18, 21, 6, 7, 15]\n\n\n\n\n\n\n\nBST\n\n\n\n32\n\n32\n\n\n\n25\n\n25\n\n\n\n32--25\n\n\n\n\n31\n\n31\n\n\n\n32--31\n\n\n\n\n18\n\n18\n\n\n\n25--18\n\n\n\n\n21\n\n21\n\n\n\n25--21\n\n\n\n\n6\n\n6\n\n\n\n31--6\n\n\n\n\n7\n\n7\n\n\n\n31--7\n\n\n\n\n15\n\n15\n\n\n\n18--15\n\n\n\n\nnull1\n\n\n\n18--null1\n\n\n\n\n\n\n\n\n\n\nWhat would the max-heap from part (b) look like after pop()?\n\n         Array: [31, 25, 15, 18, 21, 6, 7]\n\n\n\n\n\n\n\nBST\n\n\n\n31\n\n31\n\n\n\n25\n\n25\n\n\n\n31--25\n\n\n\n\n15\n\n15\n\n\n\n31--15\n\n\n\n\n18\n\n18\n\n\n\n25--18\n\n\n\n\n21\n\n21\n\n\n\n25--21\n\n\n\n\n6\n\n6\n\n\n\n15--6\n\n\n\n\n7\n\n7\n\n\n\n15--7\n\n\n\n\n\n\n\n\n\n\nWhat would the max-heap from part (c) look like after value 29 is inserted?\n\n         Array: [31, 29, 15, 25, 21, 6, 7, 18]\n\n\n\n\n\n\n\nBST\n\n\n\n31\n\n31\n\n\n\n29\n\n29\n\n\n\n31--29\n\n\n\n\n15\n\n15\n\n\n\n31--15\n\n\n\n\n25\n\n25\n\n\n\n29--25\n\n\n\n\n21\n\n21\n\n\n\n29--21\n\n\n\n\n6\n\n6\n\n\n\n15--6\n\n\n\n\n7\n\n7\n\n\n\n15--7\n\n\n\n\n18\n\n18\n\n\n\n25--18\n\n\n\n\nnull1\n\n\n\n25--null1"
+  },
+  {
+    "objectID": "slides/slides-12-02.html#open-addressing-exercise-solution",
+    "href": "slides/slides-12-02.html#open-addressing-exercise-solution",
+    "title": "Hash Table",
+    "section": "Open Addressing exercise – solution",
+    "text": "Open Addressing exercise – solution\nhash(k) = k mod 5\n\n5 % 5 = 0 → slot 0\n7 % 5 = 2 → slot 2\n10 % 5 = 0 → slot 0 is taken, probe slot 1 → slot 1\n\n\n\n\n0\n1\n2\n3\n4\n\n\n\n\n5\n10\n7"
   }
 ]
