@@ -9,7 +9,7 @@ public class UseStack {
         System.out.println(myStack);
         System.out.println(myStack.pop());
         System.out.println(myStack);
-        System.out.println(myStack.top());
+        System.out.println(myStack.peek());
         System.out.println(myStack);
     }
 }
