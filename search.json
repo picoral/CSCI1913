@@ -8139,5 +8139,215 @@
     "title": "Lab 11",
     "section": "Javadoc",
     "text": "Javadoc\n   /**                                                                               \n   * Calculates the average of an array of test scores.\n   * Returns 0 if the array is null or empty.    \n   *              \n   * @param scores  an array of test scores, each in the range [0, 100]\n   * @param count   the number of scores in the array\n   * @return        the average of all scores, or 0 if the array is null or empty\n   * @throws        IllegalArgumentException if count is negative\n   *\n   * @author        Adriana Picoral\n   * @version       1.0\n   */\n  public double calculateAverage(double[] scores, int count) {\n      if (scores == null || scores.length == 0) return 0;\n      if (count &lt; 0) throw new IllegalArgumentException(\"Count cannot be negative\");\n\n      double sum = 0;\n      for (double score : scores) {\n          sum += score;\n      }\n      return sum / count;\n  }"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stacks-and-queues",
+    "href": "slides/slides-13-01.html#stacks-and-queues",
+    "title": "Stacks and Queues",
+    "section": "Stacks and Queues",
+    "text": "Stacks and Queues\n\nintentionally restrictive\nlimit where you can add and remove elements\n\nStacks: Last-In, First-Out (LIFO)\nQueues: First-In, First-Out (FIFO)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stacks",
+    "href": "slides/slides-13-01.html#stacks",
+    "title": "Stacks and Queues",
+    "section": "Stacks",
+    "text": "Stacks\n\nadd to the top (push)\nremove from the top (pop)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stacks-1",
+    "href": "slides/slides-13-01.html#stacks-1",
+    "title": "Stacks and Queues",
+    "section": "Stacks",
+    "text": "Stacks\n│         │\n│         │\n│         │  \n├─────────┤    \n│    D    │    ← top\n├─────────┤   \n│    C    │  \n├─────────┤  \n│    B    │ \n├─────────┤  \n│    A    │  \n└─────────┘"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stacks-2",
+    "href": "slides/slides-13-01.html#stacks-2",
+    "title": "Stacks and Queues",
+    "section": "Stacks",
+    "text": "Stacks\n│    ↓    │\n├─────────┤   \n│    E    │    ← top\n├─────────┤    \n│    D    │\n├─────────┤   \n│    C    │  \n├─────────┤  \n│    B    │ \n├─────────┤  \n│    A    │  \n└─────────┘       \npush(E)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stacks-3",
+    "href": "slides/slides-13-01.html#stacks-3",
+    "title": "Stacks and Queues",
+    "section": "Stacks",
+    "text": "Stacks\n│    F    │    ← top\n├─────────┤   \n│    E    │\n├─────────┤    \n│    D    │\n├─────────┤   \n│    C    │  \n├─────────┤  \n│    B    │ \n├─────────┤  \n│    A    │  \n└─────────┘       \npush(F)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stacks-4",
+    "href": "slides/slides-13-01.html#stacks-4",
+    "title": "Stacks and Queues",
+    "section": "Stacks",
+    "text": "Stacks\n│         │\n├─────────┤   \n│    E    │    ← top\n├─────────┤    \n│    D    │\n├─────────┤   \n│    C    │  \n├─────────┤  \n│    B    │ \n├─────────┤  \n│    A    │  \n└─────────┘   \npop() → returns F\nreturns top and updates it (removes top)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stacks-5",
+    "href": "slides/slides-13-01.html#stacks-5",
+    "title": "Stacks and Queues",
+    "section": "Stacks",
+    "text": "Stacks\n│         │\n│         │\n│         │  \n├─────────┤    \n│    D    │    ← top\n├─────────┤   \n│    C    │  \n├─────────┤  \n│    B    │ \n├─────────┤  \n│    A    │  \n└─────────┘  \npop() → returns E returns top and updates it (removes top)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stacks-6",
+    "href": "slides/slides-13-01.html#stacks-6",
+    "title": "Stacks and Queues",
+    "section": "Stacks",
+    "text": "Stacks\n\nCan be implemented as arrays or linked lists\nFeatures – push() and pop(), others?\nLIFO – Last In, First Out\n\nWrite up a generic stack interface"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#solution",
+    "href": "slides/slides-13-01.html#solution",
+    "title": "Stacks and Queues",
+    "section": "Solution",
+    "text": "Solution\npublic interface Stack&lt;T&gt; {\n\n    /**\n     * Stack is LIFO – Last In, First Out\n     * add a new value (with T data) to the top of the stack\n     * @param data of generic type T\n     */\n    void push(T data);\n\n    /**\n     * Removes and returns the value at the top of the stack\n     * @return the value at the top of the stack\n     * @throws java.util.NoSuchElementException if the stack is empty\n     */\n    T pop();\n\n    /**\n     * Looks at the value at the top of the stack without removing it\n     * @return the value at the top of the stack\n     * @throws java.util.NoSuchElementException if the stack is empty\n     */\n    T peek();\n  \n   /**\n     * @return true if Stack is empty, false otherwise\n     */\n    boolean isEmpty();\n}"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#implementation-of-the-stack-interface",
+    "href": "slides/slides-13-01.html#implementation-of-the-stack-interface",
+    "title": "Stacks and Queues",
+    "section": "Implementation of the Stack Interface",
+    "text": "Implementation of the Stack Interface\n\nStack as a linked list vs. array implementation\n\nremember that stacks grow and shrink from only one end\n\nComplexity – how does runtime compare?\nWhich is better (array or linked list)?"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#implementation-of-the-stack-interface-1",
+    "href": "slides/slides-13-01.html#implementation-of-the-stack-interface-1",
+    "title": "Stacks and Queues",
+    "section": "Implementation of the Stack Interface",
+    "text": "Implementation of the Stack Interface\n\nStack as a linked list vs. array implementation\n\nArrayStack constructor takes the capacity as an argument – decide what happens when the array is full (resize or throw an exception)\n\nDownload Node.java to use with your LinkedStack implementation.\nDownload UseStack.java to test your implementations.\n\nSubmit your Stack.java interface, along with ArrayStack.java and LinkedStack.java implementations to gradescope"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#stack-applications",
+    "href": "slides/slides-13-01.html#stack-applications",
+    "title": "Stacks and Queues",
+    "section": "Stack Applications",
+    "text": "Stack Applications\n\nTraversing a maze, a graph, or a tree\nExpression evaluation (infix &lt;–&gt; postfix)\nImplementing a recursive process using iteration (and a stack)\nThe call stack (method calls and returns)\nUndo/redo in editors"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#balanced-parentheses-checker",
+    "href": "slides/slides-13-01.html#balanced-parentheses-checker",
+    "title": "Stacks and Queues",
+    "section": "Balanced Parentheses Checker",
+    "text": "Balanced Parentheses Checker\nProblem: Write a program that checks if parentheses, brackets, and braces are properly balanced in a string.\nExamples:\n\n() → valid\n()[]{} → valid\n([{}]) → valid\n(] → invalid\n([)] → invalid\n((( → invalid"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#balanced-parentheses-checker-1",
+    "href": "slides/slides-13-01.html#balanced-parentheses-checker-1",
+    "title": "Stacks and Queues",
+    "section": "Balanced Parentheses Checker",
+    "text": "Balanced Parentheses Checker\nSubmit your Balanced.java to gradescope – your implementation should have the following method signature:\npublic static boolean isBalanced(String input)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#queues-1",
+    "href": "slides/slides-13-01.html#queues-1",
+    "title": "Stacks and Queues",
+    "section": "Queues",
+    "text": "Queues\n\nadd to the back (enqueue)\nremove from the front (dequeue)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#queues-2",
+    "href": "slides/slides-13-01.html#queues-2",
+    "title": "Stacks and Queues",
+    "section": "Queues",
+    "text": "Queues\nFirst In First Out                                                                                                                   \n\nback  ┌───┬───┬───┬───┐ front\n─────▶│ D │ C │ B │ A │──────▶\n      └───┴───┴───┴───┘"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#queues-3",
+    "href": "slides/slides-13-01.html#queues-3",
+    "title": "Stacks and Queues",
+    "section": "Queues",
+    "text": "Queues\n  enqueue(E)                             \n  adds to back  \n       \n       \nback  ┌───┬───┬───┬───┬───┐  front\n─────▶│ E │ D │ C │ B │ A │──────▶\n      └───┴───┴───┴───┴───┘"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#queues-4",
+    "href": "slides/slides-13-01.html#queues-4",
+    "title": "Stacks and Queues",
+    "section": "Queues",
+    "text": "Queues\ndequeue()\nremoves from front\n\n\nback  ┌───┬───┬───┬───┬───┐  front    returns A\n─────▶│ E │ D │ C │ B │ A │──────▶\n      └───┴───┴───┴───┴───┘\n\n            │\n            ▼  after dequeue\nback  ┌───┬───┬───┬───┐  front\n─────▶│ E │ D │ C │ B │──────▶\n      └───┴───┴───┴───┘"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#queues-5",
+    "href": "slides/slides-13-01.html#queues-5",
+    "title": "Stacks and Queues",
+    "section": "Queues",
+    "text": "Queues\npeek()\nreturns front, no removal\n\nback  ┌───┬───┬───┬───┐  front\n─────▶│ E │ D │ C │ B │──────▶\n      └───┴───┴───┴───┘\n\n             returns B\n             does NOT\n             remove it"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#queues-6",
+    "href": "slides/slides-13-01.html#queues-6",
+    "title": "Stacks and Queues",
+    "section": "Queues",
+    "text": "Queues\n\nFIFO – First In, First Out\nQueue basics:\n\nenqueue() (adds to the end of the queue)\ndequeue() (removes from the beginning of the queue)\npeek() (looks at the beginning of the queue without removing)\n\n\nWrite up a generic queue interface"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#solution-1",
+    "href": "slides/slides-13-01.html#solution-1",
+    "title": "Stacks and Queues",
+    "section": "Solution",
+    "text": "Solution\npublic interface Queue&lt;T&gt; {\n    /**\n     * Queue is First In, First Out\n     * @param data is the value to be added to the end of the queue\n     */\n    void enqueue(T data);\n\n    /**\n     * Removes the value from the beginning of the queue and returns it\n     * @return the value of type T at the beginning of the queue\n     * @throws java.util.NoSuchElementException if the queue is empty\n     */\n    T dequeue();\n\n    /**\n     * Looks at the value at the beginning of the queue without removing it\n     * @return the value of type T at the beginning of the queue\n     * @throws java.util.NoSuchElementException if the queue is empty\n     */\n    T peek();\n\n    /**\n     * @return true if Queue is empty, false otherwise\n     */\n    boolean isEmpty();\n}"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#implementation-of-the-queue-interface",
+    "href": "slides/slides-13-01.html#implementation-of-the-queue-interface",
+    "title": "Stacks and Queues",
+    "section": "Implementation of the Queue Interface",
+    "text": "Implementation of the Queue Interface\nQueue as a linked list vs. array implementation\n\nLinked List implementation – keep head and tail like we did for our first Linked List implementation\n\nenqueue at the tail, dequeue from the head (both \\(O(1)\\))\nwhy not the other way around? (removing the tail of a singly linked list is \\(O(n)\\))\n\nArray queue implementation requires some creativity because the “filled” portion of the array will tend to “move” upwards in the array with potential for lots of wasted space"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#circular-array",
+    "href": "slides/slides-13-01.html#circular-array",
+    "title": "Stacks and Queues",
+    "section": "Circular Array",
+    "text": "Circular Array\n\nKeep track of two array indices: front and rear\n\nfront – index of the first element (next to be dequeued)\nrear – index where the next element will be enqueued\n\nfront is not necessarily &lt; rear\nUse % operator to “wrap” around the array\n\nenqueue: queue[rear] = data; then rear = (rear + 1) % capacity\ndequeue: read queue[front], then front = (front + 1) % capacity\n\nThis allows for the utilization of the entire array\nKeep a count – the array is full when count == capacity\n\n(when full or empty, front == rear, so the indices alone can’t tell them apart)\n\n\nResizing? (Hint: you can’t just copy the array in order – start copying at front and wrap around)"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#circular-array-1",
+    "href": "slides/slides-13-01.html#circular-array-1",
+    "title": "Stacks and Queues",
+    "section": "Circular Array",
+    "text": "Circular Array\n   0   1   2   3   4\n ┌───┬───┬───┬───┬───┐\n │   │   │ A │ B │   │\n └───┴───┴───┴───┴───┘\n\n front index: 2\n rear index: 4"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#circular-array-2",
+    "href": "slides/slides-13-01.html#circular-array-2",
+    "title": "Stacks and Queues",
+    "section": "Circular Array",
+    "text": "Circular Array\n   0   1   2   3   4\n ┌───┬───┬───┬───┬───┐\n │   │   │ A │ B │ C │\n └───┴───┴───┴───┴───┘\n\n enqueue(C)\n front index: 2\n rear index: 0   ← wrapped around"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#circular-array-3",
+    "href": "slides/slides-13-01.html#circular-array-3",
+    "title": "Stacks and Queues",
+    "section": "Circular Array",
+    "text": "Circular Array\n   0   1   2   3   4\n ┌───┬───┬───┬───┬───┐\n │ D │   │ A │ B │ C │\n └───┴───┴───┴───┴───┘\n\n enqueue(D)\n front index: 2\n rear index: 1"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#circular-array-4",
+    "href": "slides/slides-13-01.html#circular-array-4",
+    "title": "Stacks and Queues",
+    "section": "Circular Array",
+    "text": "Circular Array\n   0   1   2   3   4\n ┌───┬───┬───┬───┬───┐\n │ D │   │   │ B │ C │\n └───┴───┴───┴───┴───┘\n\n dequeue() → returns A\n front index: 3\n rear index: 1"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#circular-array-5",
+    "href": "slides/slides-13-01.html#circular-array-5",
+    "title": "Stacks and Queues",
+    "section": "Circular Array",
+    "text": "Circular Array\n   0   1   2   3   4\n ┌───┬───┬───┬───┬───┐\n │ D │ E │   │ B │ C │\n └───┴───┴───┴───┴───┘\n\n enqueue(E)\n front index: 3\n rear index: 2"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#array-interface-and-arrayqueue-implementation",
+    "href": "slides/slides-13-01.html#array-interface-and-arrayqueue-implementation",
+    "title": "Stacks and Queues",
+    "section": "Array interface and ArrayQueue implementation",
+    "text": "Array interface and ArrayQueue implementation\nSubmit your Array.java and ArrayQueue.java files to gradescope"
+  },
+  {
+    "objectID": "slides/slides-13-01.html#arrayqueue",
+    "href": "slides/slides-13-01.html#arrayqueue",
+    "title": "Stacks and Queues",
+    "section": "ArrayQueue",
+    "text": "ArrayQueue\nProblem: enqueue() is not dealing with what happens when count == capacity (it silently overwrites the front element)\nimport java.util.NoSuchElementException;\n\npublic class ArrayQueue&lt;T&gt; implements Queue&lt;T&gt; {\n    private T[] queue;\n    private int count;\n    private int front;\n    private int rear;\n    private int capacity;\n\n    @SuppressWarnings(\"unchecked\")\n    public ArrayQueue(int capacity) {\n        queue = (T[]) new Object[capacity];\n        count = 0;\n        front = 0;\n        rear = 0;\n        this.capacity = capacity;\n    }\n\n    @Override\n    public T dequeue() {\n        if (isEmpty()) throw new NoSuchElementException(\"queue is empty\");\n        T out = queue[front];\n        queue[front] = null;\n        front = (front + 1) % capacity;\n        count--;\n        return out;\n    }\n\n    @Override\n    public T peek() {\n        if (isEmpty()) throw new NoSuchElementException(\"queue is empty\");\n        return queue[front];\n    }\n\n    @Override\n    public void enqueue(T data) {\n        queue[rear] = data;\n        count++;\n        rear = (rear + 1) % capacity;\n    }\n\n    @Override\n    public boolean isEmpty() {\n        return count == 0;\n    }\n\n    @Override\n    public String toString() {\n        String out = \"\";\n        for (int i = front; i &lt; front + count; i++) {\n            out += i % capacity + \" - \" + queue[i % capacity] + \" \";\n        }\n        return out.trim();\n    }\n}"
   }
 ]
