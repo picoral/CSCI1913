@@ -7809,7 +7809,7 @@
     "href": "slides/slides-12-02.html#practice",
     "title": "Hash Table",
     "section": "Practice",
-    "text": "Practice\nDesign a Simple Spell Checker.\nYou’re building a spell checker that needs to quickly determine if a word exists in a dictionary of 100,000 English words\nImplement a hash table to store the dictionary. Write a simple hash function for strings that takes a word as input and returns an integer index for an array."
+    "text": "Practice\nDesign a Simple Spell Checker.\nYou’re building a spell checker that needs to quickly determine if a word exists in a dictionary of 100,000 English words\nImplement a hash table to store the dictionary. Write a simple hash function for strings that takes a word as input and returns an integer index for an array.\nThe .hashCode() method in the String class eventually calls this method"
   },
   {
     "objectID": "slides/slides-12-02.html#analyze-your-hash-function",
