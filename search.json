@@ -8558,7 +8558,7 @@
     "href": "slides/slides-14-01.html#interfaces-vs.-implementations",
     "title": "Java Collections Framework",
     "section": "Interfaces vs. implementations",
-    "text": "Interfaces vs. implementations\nCollection\n├── List   →  ArrayList, LinkedList\n├── Set    →  HashSet, LinkedHashSet, TreeSet\n└── Queue  →  PriorityQueue, ArrayDeque, LinkedList\n\nMap (NOT a Collection)  →  HashMap, LinkedHashMap, TreeMap\nMap does not extend Collection: it stores key-value pairs, so there is no add. Use keySet(), values() or entrySet() to get a collection view of a map"
+    "text": "Interfaces vs. implementations\nCollection\n├── List   →  ArrayList, LinkedList\n├── Set    →  HashSet, LinkedHashSet, TreeSet\n└── Queue  →  PriorityQueue, ArrayDeque, LinkedList\n\nMap (NOT a Collection)  →  HashMap, LinkedHashMap, TreeMap\nMap does not extend Collection: it stores key-value pairs, so there is no add. Use .keySet(), .values() or .entrySet() to get a collection of a map (similar to .keys(), .values(), and .items() dictionary methods in Python)"
   },
   {
     "objectID": "slides/slides-14-01.html#priority-queue",

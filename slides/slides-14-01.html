@@ -1062,7 +1062,7 @@ margin-right: 0; }
 </div>
 
 </section>
-<section id="collections-framework" class="slide level2">
+<section id="collections-framework" class="slide level2 smaller">
 <h2>Collections Framework</h2>
 <p>Java’s <a href="https://docs.oracle.com/en/java/javase/25/core/java-collections-framework.html">collections framework</a> (in <code>java.util</code>) is the standard library of data structures. It has three parts:</p>
 <ul>
@@ -1072,7 +1072,7 @@ margin-right: 0; }
 </ul>
 <p>You get tested, efficient data structures without writing your own, and you can swap one implementation for another without rewriting the rest of your program.</p>
 </section>
-<section id="interfaces-vs.-implementations" class="slide level2 smaller">
+<section id="interfaces-vs.-implementations" class="slide level2">
 <h2>Interfaces vs. implementations</h2>
 <pre><code>Collection
 ├── List   →  ArrayList, LinkedList
@@ -1080,7 +1080,7 @@ margin-right: 0; }
 └── Queue  →  PriorityQueue, ArrayDeque, LinkedList
 
 Map (NOT a Collection)  →  HashMap, LinkedHashMap, TreeMap</code></pre>
-<p><code>Map</code> does not extend <code>Collection</code>: it stores key-value pairs, so there is no <code>add</code>. Use <code>keySet()</code>, <code>values()</code> or <code>entrySet()</code> to get a collection view of a map</p>
+<p><code>Map</code> does not extend <code>Collection</code>: it stores key-value pairs, so there is no <code>add</code>. Use <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Map.html#keySet--">.keySet()</a>, <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Map.html#values--">.values()</a> or <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Map.html#entrySet--">.entrySet()</a> to get a collection of a map (similar to <code>.keys()</code>, <code>.values()</code>, and <code>.items()</code> dictionary methods in Python)</p>
 </section>
 <section id="interfaces-vs.-implementations-1" class="slide level2">
 <h2>Interfaces vs. implementations</h2>
