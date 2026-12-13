@@ -8144,8 +8144,8 @@
     "objectID": "slides/slides-13-01.html#stacks-and-queues",
     "href": "slides/slides-13-01.html#stacks-and-queues",
     "title": "Stacks and Queues",
-    "section": "",
-    "text": "intentionally restrictive\nlimit where you can add and remove elements\n\nStacks: Last-In, First-Out (LIFO)\nQueues: First-In, First-Out (FIFO)"
+    "section": "Stacks and Queues",
+    "text": "Stacks and Queues\n\nintentionally restrictive\nlimit where you can add and remove elements\n\nStacks: Last-In, First-Out (LIFO)\nQueues: First-In, First-Out (FIFO)"
   },
   {
     "objectID": "slides/slides-13-01.html#stacks",
@@ -8236,7 +8236,7 @@
     "href": "slides/slides-13-01.html#balanced-parentheses-checker-1",
     "title": "Stacks and Queues",
     "section": "Balanced Parentheses Checker",
-    "text": "Balanced Parentheses Checker\nSubmit your Balanced.java to gradescope – your implementation should have the following method signature:\npublic static boolean isBalanced(String input)"
+    "text": "Balanced Parentheses Checker\nSubmit your Balanced.java to gradescope – your implementation should have the following method signature:\npublic static boolean isBalanced(String input)\nYou can use java.util.ArrayDeque, which is a resizable array-based stack and handles dynamic resizing automatically. It is faster than the legacy java.util.Stack class."
   },
   {
     "objectID": "slides/slides-13-01.html#queues-1",
@@ -8278,7 +8278,7 @@
     "href": "slides/slides-13-01.html#queues-6",
     "title": "Stacks and Queues",
     "section": "Queues",
-    "text": "Queues\n\nFIFO – First In, First Out\nQueue basics:\n\nenqueue() (adds to the end of the queue)\ndequeue() (removes from the beginning of the queue)\npeek() (looks at the beginning of the queue without removing)\n\n\nWrite up a generic queue interface"
+    "text": "Queues\n\nFIFO – First In, First Out\nQueue basics:\n\nenqueue() (adds to the end of the queue)\ndequeue() (removes from the beginning of the queue)\npeek() (looks at the beginning of the queue without removing)"
   },
   {
     "objectID": "slides/slides-13-01.html#solution-1",
@@ -8363,5 +8363,250 @@
     "title": "Stacks and Queues",
     "section": "Queue interface and ArrayQueue implementation",
     "text": "Queue interface and ArrayQueue implementation\nSubmit your Queue.java and ArrayQueue.java files to gradescope"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#collections-framework",
+    "href": "slides/slides-14-01.html#collections-framework",
+    "title": "Java Collections Framework",
+    "section": "Collections Framework",
+    "text": "Collections Framework\nJava’s collections framework (in java.util) is the standard library of data structures. It has three parts:\n\nInterfaces – what a data structure can do (List, Set, Queue, Map, …)\nImplementations – classes that do it in different ways (ArrayList, HashMap, …)\nAlgorithms – reusable methods such as Collections.sort, Collections.max, Collections.binarySearch\n\nYou get tested, efficient data structures without writing your own, and you can swap one implementation for another without rewriting the rest of your program."
+  },
+  {
+    "objectID": "slides/slides-14-01.html#list",
+    "href": "slides/slides-14-01.html#list",
+    "title": "Java Collections Framework",
+    "section": "List",
+    "text": "List\n\nArrayList: Resizable-array implementation of the List interface.\nLinkedList: Doubly-linked list implementation of the List and Deque interfaces."
+  },
+  {
+    "objectID": "slides/slides-14-01.html#map",
+    "href": "slides/slides-14-01.html#map",
+    "title": "Java Collections Framework",
+    "section": "Map",
+    "text": "Map\n\nHashMap: Hash table based implementation of the Map interface. This implementation provides expected (average-case) constant-time performance for the basic operations (get and put), assuming the hash function disperses the elements properly among the buckets.\n\nWorst case: many keys land in the same bucket. Since Java 8, a crowded bucket is turned into a small balanced tree, so for Comparable keys (like String and Integer) the worst case is O(log n) instead of O(n)\n\nTreeMap: A Red-Black tree. This implementation provides guaranteed log(n) time cost for the containsKey, get, put and remove operations."
+  },
+  {
+    "objectID": "slides/slides-14-01.html#set",
+    "href": "slides/slides-14-01.html#set",
+    "title": "Java Collections Framework",
+    "section": "Set",
+    "text": "Set\n\nHashSet: This class implements the Set interface, backed by a hash table (actually a HashMap instance). This class offers expected (average-case) constant time performance for the basic operations (add, remove, contains and size), assuming the hash function disperses the elements properly among the buckets. Same worst case as HashMap.\nTreeSet: Implementation based on a TreeMap. This implementation provides guaranteed log(n) time cost for the basic operations (add, remove and contains).\n\nTreeSet&lt;String&gt; reverseStrings = new TreeSet&lt;&gt;();\nTreeSet&lt;String&gt; reverseStrings = new TreeSet&lt;&gt;(Comparator.reverseOrder());"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#queue",
+    "href": "slides/slides-14-01.html#queue",
+    "title": "Java Collections Framework",
+    "section": "Queue",
+    "text": "Queue\nA regular queue is first in, first out (FIFO).\nArrayDeque: Resizable-array implementation of the Deque (double-ended queue) interface. The usual choice for a queue (and for a stack).\nQueue&lt;String&gt; line = new ArrayDeque&lt;&gt;();\nline.offer(\"Ana\");    // add to the back\nline.offer(\"Bo\");\nline.peek();          // \"Ana\" -- look at the front\nline.poll();          // \"Ana\" -- remove from the front\nline.poll();          // \"Bo\"\nline.poll();          // null -- queue is empty"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#sequenced-collections-java-21",
+    "href": "slides/slides-14-01.html#sequenced-collections-java-21",
+    "title": "Java Collections Framework",
+    "section": "Sequenced Collections (Java 21+)",
+    "text": "Sequenced Collections (Java 21+)\nCollections with a defined order share the SequencedCollection interface, so they all have the same methods to access both ends:\n\nHave it: ArrayList, LinkedList, ArrayDeque, LinkedHashSet, TreeSet (and LinkedHashMap, TreeMap through SequencedMap)\nDon’t: HashSet, HashMap, PriorityQueue (no defined order)\n\nList&lt;String&gt; names = new ArrayList&lt;&gt;(List.of(\"Ana\", \"Bo\", \"Cy\"));\n\nnames.getFirst();       // \"Ana\"\nnames.getLast();        // \"Cy\"  (instead of names.get(names.size() - 1))\nnames.addFirst(\"Zed\");  // [Zed, Ana, Bo, Cy]\nnames.removeLast();     // returns \"Cy\" -&gt; [Zed, Ana, Bo]\nnames.reversed();       // [Bo, Ana, Zed] -- a reversed *view*, not a copy"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#sequenced-collections-sorted-and-maps",
+    "href": "slides/slides-14-01.html#sequenced-collections-sorted-and-maps",
+    "title": "Java Collections Framework",
+    "section": "Sequenced Collections – sorted and maps",
+    "text": "Sequenced Collections – sorted and maps\nTreeSet&lt;Integer&gt; scores = new TreeSet&lt;&gt;(List.of(88, 95, 72));\nscores.getFirst();      // 72 (smallest)\nscores.getLast();       // 95 (largest)\nscores.addFirst(100);   // UnsupportedOperationException -- sort order decides position\n\nTreeMap&lt;String, Integer&gt; ages = new TreeMap&lt;&gt;(Map.of(\"Bo\", 20, \"Ana\", 19));\nages.firstEntry();      // Ana=19\nages.pollLastEntry();   // removes and returns Bo=20\n\ngetFirst() / getLast() on an empty collection throw NoSuchElementException\nreversed() works on all of them: ages.reversed() iterates keys from largest to smallest"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#challenge-1-gradebook",
+    "href": "slides/slides-14-01.html#challenge-1-gradebook",
+    "title": "Java Collections Framework",
+    "section": "Challenge 1 – gradebook",
+    "text": "Challenge 1 – gradebook\nData (this code should be in GradeBook’s main):\nStudent alice = new Student(\"Alice\", new double[]{100, 80, 95, 85, 92});\nStudent peter = new Student(\"Peter\", new double[]{98, 88, 92, 83, 87});\nStudent joan = new Student(\"Joan\", new double[]{75, 80, 78, 82, 72});\nStudent alex = new Student(\"Alex\", new double[]{100, 98, 95, 96, 93});\nStudent julienne = new Student(\"Julienne\", new double[]{100, 100, 98, 95, 92});\nStudent philip = new Student(\"Philip\", new double[]{88, 82, 85, 85, 82});\nOutput:\n1. Julienne: 97.0\n2. Alex: 96.4\n3. Alice: 90.4\n4. Peter: 89.6\n5. Philip: 84.4\n6. Joan: 77.4\nSubmit your Student.java and GradeBook.java (GradeBook has main with the print statements) to gradescope"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#challenge-2-phone-book",
+    "href": "slides/slides-14-01.html#challenge-2-phone-book",
+    "title": "Java Collections Framework",
+    "section": "Challenge 2 – phone book",
+    "text": "Challenge 2 – phone book\nCreate a PhoneBook class that stores contact information (Name + Phone Number). Phone number should be exactly 10 digits.\n\nYou can use String.valueOf(phoneNumber).length() == 10 for validation of the Long variable\n.add(String, Long) and .get(String) should be constant time for runtime\nSubmit your PhoneBook.java to gradescope"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#challenge-2-phone-book-1",
+    "href": "slides/slides-14-01.html#challenge-2-phone-book-1",
+    "title": "Java Collections Framework",
+    "section": "Challenge 2 – phone book",
+    "text": "Challenge 2 – phone book\nTest code:\npublic static void main(String[] args) {\n  PhoneBook contacts = new PhoneBook();\n  \n  // each of these add calls should be constant time\n  contacts.add(\"Wali\", 5553428631L);\n  contacts.add(\"Emilia\", 573147373L); // Invalid phone number\n  contacts.add(\"Seo-yun\", 5552574665L);\n  contacts.add(\"Flor\", 5559083456L);\n  System.out.println(contacts.length()); // 3\n  \n  // each of these get calls should be constant time\n  System.out.println(contacts.get(\"Flor\")); // 5559083456\n  System.out.println(contacts.get(\"Emilia\")); // Contact not in PhoneBook\n}\nSubmit your PhoneBook.java to gradescope"
+  },
+  {
+    "objectID": "index.html#module-14",
+    "href": "index.html#module-14",
+    "title": "CSCI 1913 - Introduction to Algorithms, Data Structures, and Program Development",
+    "section": "Module 14",
+    "text": "Module 14\nBy the end of this module you will be able to:\n\nConnect course concepts with the Java Collections Framework\nSelect the appropriate collection for a given problem and justify the choice in terms of ordering, duplicates, key-value lookup, and time complexity.\nApply OOP concepts to your Python code writing\n\n\nSlides\n\nJava Collections Framework\nPython OOP"
+  },
+  {
+    "objectID": "slides/slides-14-02.html",
+    "href": "slides/slides-14-02.html",
+    "title": "Python OOP",
+    "section": "",
+    "text": "Python’s OOP shares many concepts with Java\nKey Principles: Inheritance, Encapsulation, Polymorphism, Abstraction\n\nDynamic typing means some of those aspects diﬀer from Java’s strongly typed model\nWeaker Encapsulation\nNo interface or abstract keywords, but the abc module provides abstract classes"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#oop-in-python",
+    "href": "slides/slides-14-02.html#oop-in-python",
+    "title": "Python OOP",
+    "section": "OOP in Python",
+    "text": "OOP in Python\n\nPython’s OOP shares many concepts with Java\nKey Principles: Inheritance, Encapsulation, Polymorphism, Abstraction\n\nDynamic typing means some of those aspects diﬀer from Java’s strongly typed model\nWeaker Encapsulation\nNo interface or abstract keywords, but the abc module provides abstract classes"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#classes-and-objects",
+    "href": "slides/slides-14-02.html#classes-and-objects",
+    "title": "Python OOP",
+    "section": "Classes and Objects",
+    "text": "Classes and Objects\nNo primitives in python, everything is an object and everything has a class.\nUse the class keyword to write your own classes\nclass MyClass:\n  # code for class goes here\nTo create an object:\nobj = MyClass()"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#init-method-and-instance-variables",
+    "href": "slides/slides-14-02.html#init-method-and-instance-variables",
+    "title": "Python OOP",
+    "section": "init method and Instance Variables",
+    "text": "init method and Instance Variables\n\nSimilar to Java constructors\n\nnot the only initialization hook, but the only one we use\n\nCalled automatically when creating an instance of an object\n\n\nclass Point:\n  \n  def __init__(self, x, y):\n    self.x = x\n    self.y = y"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#self-and-methods",
+    "href": "slides/slides-14-02.html#self-and-methods",
+    "title": "Python OOP",
+    "section": "self and methods",
+    "text": "self and methods\n\nThe first parameter to every method should be self\nThis is a reference to the object for which the method is being called, and can be used to access instance variables, or other methods.\nWhen you call a method on an object, or construct a new object python passes self automatically\n\n\nclass Dog:\n  def __init__(self, name):\n    self.name = name\n  \n  def bark(self):\n    print(f\"{self.name} says Woof!\")"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#use",
+    "href": "slides/slides-14-02.html#use",
+    "title": "Python OOP",
+    "section": "Use",
+    "text": "Use\nimport dog\n\nif __name__ == \"__main__\":\n    my_dog = dog.Dog(\"Daisy\")\n    my_dog.bark()"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#static-methods-class-methods-and-class-variables",
+    "href": "slides/slides-14-02.html#static-methods-class-methods-and-class-variables",
+    "title": "Python OOP",
+    "section": "Static methods, class methods and class variables",
+    "text": "Static methods, class methods and class variables\n\nclass Circle:\n  pi = 3.14159  # class variable: shared by all Circle objects\n\n  @staticmethod\n  def area(radius):  # no self, no cls -- like a Java static method\n    return Circle.pi * radius ** 2\n\n  @classmethod\n  def circumference(cls, radius):  # cls is the class itself (Circle)\n    return 2 * cls.pi * radius\n\nif __name__ == \"__main__\":\n    print(Circle.area(5))\n    print(Circle.circumference(5))\n\n78.53975\n31.4159\n\n\n\n@staticmethod: gets no automatic first argument\n@classmethod: gets the class as its first argument, named cls by convention"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#inheritance-in-python",
+    "href": "slides/slides-14-02.html#inheritance-in-python",
+    "title": "Python OOP",
+    "section": "Inheritance in Python",
+    "text": "Inheritance in Python\nSyntax: class Childclass(Parentclass):\nSupports single and multiple inheritance\n\nclass Animal:\n  def __init__(self, name):\n    self.name = name\n\n  def eat(self):\n    print(f\"{self.name} is eating...\")\n\nSubclass (no __init__, so it uses Animal’s):\n\nclass Cat(Animal):\n  def meow(self):\n    print(f\"{self.name} says Meow!\")"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#inheritance-and-__init__",
+    "href": "slides/slides-14-02.html#inheritance-and-__init__",
+    "title": "Python OOP",
+    "section": "Inheritance and __init__",
+    "text": "Inheritance and __init__\nSubclasses inherit all methods, including __init__. Instance variables only exist once __init__ sets them, so if a subclass defines its own __init__, it must call super().__init__(...)\n\nclass Dog(Animal):\n  def __init__(self, name, breed):\n    super().__init__(name)  # Animal's __init__ sets self.name\n    self.breed = breed\n\n  def bark(self):\n    print(f\"{self.name} says Woof!\")\n\n\nif __name__ == \"__main__\":\n  my_cat = Cat(\"Tom\")\n  my_cat.meow()\n  my_dog = Dog(\"Daisy\", \"beagle\")\n  my_dog.eat()\n\nTom says Meow!\nDaisy is eating...\n\n\nWithout the super().__init__(name) line, my_dog.eat() raises AttributeError: 'Dog' object has no attribute 'name'"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#method-overriding",
+    "href": "slides/slides-14-02.html#method-overriding",
+    "title": "Python OOP",
+    "section": "Method Overriding",
+    "text": "Method Overriding\n\nyou can do method overriding, but not method overloading\nuse super(). or your parent class name (for example Animal.) to access parent things\n\nOverride def __str__(self): to return a string version of the object. Python calls it for print(obj), str(obj) and f-strings like f\"{obj}\""
+  },
+  {
+    "objectID": "slides/slides-14-02.html#abstract-classes",
+    "href": "slides/slides-14-02.html#abstract-classes",
+    "title": "Python OOP",
+    "section": "Abstract classes",
+    "text": "Abstract classes\nPython has no abstract or interface keywords. Use the abc module instead:\n\nfrom abc import ABC, abstractmethod\n\nclass Shape(ABC):\n  @abstractmethod\n  def area(self):\n    pass\n\nclass Square(Shape):\n  def __init__(self, side):\n    self.side = side\n\n  def area(self):\n    return self.side ** 2\n\nprint(Square(3).area())\n\n9\n\n\n\nShape() raises TypeError: you can’t create an object of an abstract class\nA subclass that doesn’t implement every @abstractmethod can’t be created either\nAn abstract class with only abstract methods works like a Java interface"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#encapsulation-and-access-modifiers",
+    "href": "slides/slides-14-02.html#encapsulation-and-access-modifiers",
+    "title": "Python OOP",
+    "section": "Encapsulation and Access Modifiers",
+    "text": "Encapsulation and Access Modifiers\n\nPython relies on conventions rather than enforcement for encapsulation (boo)\n“Private” attributes indicated by a leading underscore (e.g., _attr)\nDouble underscores (__attr) trigger name mangling (Python automatically renames it internally) to reduce accidental overrides\nNo strict private/public keywords as in Java\nThese conventions are for both attributes and methods"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#encapsulation-and-access-modifiers-1",
+    "href": "slides/slides-14-02.html#encapsulation-and-access-modifiers-1",
+    "title": "Python OOP",
+    "section": "Encapsulation and Access Modifiers",
+    "text": "Encapsulation and Access Modifiers\n\nclass MyClass:\n    def __init__(self):\n        self.public_attribute = \"I am public\"\n        self._protected_attribute = \"I am protected (by convention)\"\n        self.__private_attribute = \"I am private (mangled)\"\n\n    def get_private(self):\n        return self.__private_attribute"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#polymorphism-in-python",
+    "href": "slides/slides-14-02.html#polymorphism-in-python",
+    "title": "Python OOP",
+    "section": "Polymorphism in Python",
+    "text": "Polymorphism in Python\nDuck class\n\nclass Duck:\n  def quack(self):\n    print(\"Quack!\")\n\nPerson\n\nclass Person:\n  def quack(self):\n    print(\"I can mimic a duck sound.\")"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#duck-typing",
+    "href": "slides/slides-14-02.html#duck-typing",
+    "title": "Python OOP",
+    "section": "Duck typing",
+    "text": "Duck typing\nFunction definition with object as argument:\n\ndef make_it_quack(quacker):\n  quacker.quack() # works for both Duck and Person\n\nmake_it_quack(Duck())\nmake_it_quack(Person())\n\nQuack!\nI can mimic a duck sound.\n\n\n\nDuck typing: “if it quacks like a duck…” – Python doesn’t check the object’s type, only that it has a quack() method when the call runs\nIn Java, Duck and Person would need to share an interface (or parent class) to be passed to the same method\nAn object without quack() causes an AttributeError at runtime, not a compile error"
+  },
+  {
+    "objectID": "slides/slides-14-01.html",
+    "href": "slides/slides-14-01.html",
+    "title": "Java Collections Framework",
+    "section": "",
+    "text": "Java’s collections framework (in java.util) is the standard library of data structures. It has three parts:\n\nInterfaces – what a data structure can do (List, Set, Queue, Map, …)\nImplementations – classes that do it in different ways (ArrayList, HashMap, …)\nAlgorithms – reusable methods such as Collections.sort, Collections.max, Collections.binarySearch\n\nYou get tested, efficient data structures without writing your own, and you can swap one implementation for another without rewriting the rest of your program."
+  },
+  {
+    "objectID": "slides/slides-14-01.html#interfaces-vs.-implementations",
+    "href": "slides/slides-14-01.html#interfaces-vs.-implementations",
+    "title": "Java Collections Framework",
+    "section": "Interfaces vs. implementations",
+    "text": "Interfaces vs. implementations\nCollection\n├── List   →  ArrayList, LinkedList\n├── Set    →  HashSet, LinkedHashSet, TreeSet\n└── Queue  →  PriorityQueue, ArrayDeque, LinkedList\n\nMap (NOT a Collection)  →  HashMap, LinkedHashMap, TreeMap\nMap does not extend Collection: it stores key-value pairs, so there is no add. Use keySet(), values() or entrySet() to get a collection view of a map"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#priority-queue",
+    "href": "slides/slides-14-01.html#priority-queue",
+    "title": "Java Collections Framework",
+    "section": "Priority Queue",
+    "text": "Priority Queue\nA priority queue is not FIFO: poll() always removes the smallest element (or the “highest priority” one, according to a Comparator).\nPriorityQueue: An unbounded priority queue based on a priority heap.\nimport java.util.Comparator;\n\nPriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();\nPriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#quick-collections-list.of-set.of-map.of-java-9",
+    "href": "slides/slides-14-01.html#quick-collections-list.of-set.of-map.of-java-9",
+    "title": "Java Collections Framework",
+    "section": "Quick collections: List.of, Set.of, Map.of (Java 9+)",
+    "text": "Quick collections: List.of, Set.of, Map.of (Java 9+)\nList&lt;String&gt; days = List.of(\"Mon\", \"Wed\", \"Fri\");\nSet&lt;Integer&gt; primes = Set.of(2, 3, 5, 7);\nMap&lt;String, Integer&gt; credits = Map.of(\"CSCI 1913\", 4, \"MATH 1271\", 4);\n\ndays.add(\"Sat\");   // UnsupportedOperationException -- these can't be changed\n\nThe result is unmodifiable: no add, remove or put\nNo null elements, keys or values (NullPointerException)\nDuplicates in Set.of or duplicate keys in Map.of throw IllegalArgumentException\nSet.of and Map.of have no guaranteed iteration order\nNeed one you can change? Copy it: new ArrayList&lt;&gt;(List.of(\"Mon\", \"Wed\", \"Fri\"))"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#interfaces-vs.-implementations-1",
+    "href": "slides/slides-14-01.html#interfaces-vs.-implementations-1",
+    "title": "Java Collections Framework",
+    "section": "Interfaces vs. implementations",
+    "text": "Interfaces vs. implementations\nDeclare variables and parameters with the interface type and create objects with the implementation:\nList&lt;String&gt; names = new ArrayList&lt;&gt;();  // could change to new LinkedList&lt;&gt;() -- nothing else changes\n\nstatic double average(List&lt;Double&gt; grades) { ... }  // accepts ANY kind of List"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#quick-collections-list.of-set.of-map.of",
+    "href": "slides/slides-14-01.html#quick-collections-list.of-set.of-map.of",
+    "title": "Java Collections Framework",
+    "section": "Quick collections: List.of, Set.of, Map.of",
+    "text": "Quick collections: List.of, Set.of, Map.of\nList&lt;String&gt; days = List.of(\"Mon\", \"Wed\", \"Fri\");\nSet&lt;Integer&gt; primes = Set.of(2, 3, 5, 7);\nMap&lt;String, Integer&gt; credits = Map.of(\"CSCI 1913\", 4, \"MATH 1271\", 4);\n\ndays.add(\"Sat\");   // UnsupportedOperationException -- these can't be changed\n\nThe result is unmodifiable: no add, remove or put\nNo null elements, keys or values (NullPointerException)\nDuplicates in Set.of or duplicate keys in Map.of throw IllegalArgumentException\nSet.of and Map.of have no guaranteed iteration order\nNeed one you can change? Copy it: new ArrayList&lt;&gt;(List.of(\"Mon\", \"Wed\", \"Fri\"))"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#sequenced-collections-jdk-21",
+    "href": "slides/slides-14-01.html#sequenced-collections-jdk-21",
+    "title": "Java Collections Framework",
+    "section": "Sequenced Collections (JDK 21+)",
+    "text": "Sequenced Collections (JDK 21+)\nCollections with a defined order share the SequencedCollection interface, so they all have the same methods to access both ends:\n\nHave it: ArrayList, LinkedList, ArrayDeque, LinkedHashSet, TreeSet (and LinkedHashMap, TreeMap through SequencedMap)\nDon’t: HashSet, HashMap, PriorityQueue (no defined order)"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#sequenced-collections-jdk-21-1",
+    "href": "slides/slides-14-01.html#sequenced-collections-jdk-21-1",
+    "title": "Java Collections Framework",
+    "section": "Sequenced Collections (JDK 21+)",
+    "text": "Sequenced Collections (JDK 21+)\nList&lt;String&gt; names = new ArrayList&lt;&gt;(List.of(\"Ana\", \"Bo\", \"Cy\"));\n\nnames.getFirst();       // \"Ana\"\nnames.getLast();        // \"Cy\"  (instead of names.get(names.size() - 1))\nnames.addFirst(\"Zed\");  // [Zed, Ana, Bo, Cy]\nnames.removeLast();     // returns \"Cy\" -&gt; [Zed, Ana, Bo]\nnames.reversed();       // [Bo, Ana, Zed] -- a reversed *view*, not a copy"
+  },
+  {
+    "objectID": "slides/slides-14-01.html#quick-collections-list.of-set.of-map.of-1",
+    "href": "slides/slides-14-01.html#quick-collections-list.of-set.of-map.of-1",
+    "title": "Java Collections Framework",
+    "section": "Quick collections: List.of, Set.of, Map.of",
+    "text": "Quick collections: List.of, Set.of, Map.of\nList&lt;String&gt; names = new ArrayList&lt;&gt;(List.of(\"Ana\", \"Bo\", \"Cy\"));\nCompared to:\nList&lt;String&gt; names = new ArrayList&lt;&gt;();\nnames.add(\"Ana\");\nnames.add(\"Bo\");\nnames.add(\"Cy\");"
   }
 ]

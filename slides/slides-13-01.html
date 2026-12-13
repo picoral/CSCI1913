@@ -1244,10 +1244,11 @@ returns top and updates it (removes top)</p>
 <li><code>(((</code> → invalid</li>
 </ul>
 </section>
-<section id="balanced-parentheses-checker-1" class="slide level2">
+<section id="balanced-parentheses-checker-1" class="slide level2 smaller">
 <h2>Balanced Parentheses Checker</h2>
 <p>Submit your <code>Balanced.java</code> to <a href>gradescope</a> – your implementation should have the following method signature:</p>
 <p><code>public static boolean isBalanced(String input)</code></p>
+<p>You can use <a href="https://docs.oracle.com/javase/8/docs/api/java/util/ArrayDeque.html">java.util.ArrayDeque</a>, which is a resizable array-based stack and handles dynamic resizing automatically. It is faster than the legacy java.util.Stack class.</p>
 </section>
 <section>
 <section id="queues" class="title-slide slide level1 center">
@@ -1319,36 +1320,6 @@ back  ┌───┬───┬───┬───┐  front
 <li><code>peek()</code> (looks at the beginning of the queue without removing)</li>
 </ul></li>
 </ul>
-<p>Write up a generic queue interface</p>
-</section>
-<section id="solution-1" class="slide level2">
-<h2>Solution</h2>
-<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource java number-lines code-with-copy"><code class="sourceCode java"><span id="cb11-1"><a></a><span class="kw">public</span> <span class="kw">interface</span> <span class="bu">Queue</span><span class="op">&lt;</span>T<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb11-2"><a></a>    <span class="co">/**</span></span>
-<span id="cb11-3"><a></a>     <span class="co">*</span> Queue is First In<span class="co">,</span> First Out</span>
-<span id="cb11-4"><a></a><span class="co">     * </span><span class="an">@param</span><span class="co"> </span><span class="an">data</span><span class="co"> </span>is the value to be added to the end of the queue</span>
-<span id="cb11-5"><a></a>     <span class="co">*/</span></span>
-<span id="cb11-6"><a></a>    <span class="dt">void</span> <span class="fu">enqueue</span><span class="op">(</span>T data<span class="op">);</span></span>
-<span id="cb11-7"><a></a></span>
-<span id="cb11-8"><a></a>    <span class="co">/**</span></span>
-<span id="cb11-9"><a></a>     <span class="co">*</span> Removes the value from the beginning of the queue and returns it</span>
-<span id="cb11-10"><a></a><span class="co">     * </span><span class="an">@return</span> the value of type T at the beginning of the queue</span>
-<span id="cb11-11"><a></a>     <span class="co">*</span> <span class="an">@throws</span><span class="co"> </span><span class="an">java.util.NoSuchElementException</span><span class="co"> </span>if the queue is empty</span>
-<span id="cb11-12"><a></a>     <span class="co">*/</span></span>
-<span id="cb11-13"><a></a>    T <span class="fu">dequeue</span><span class="op">();</span></span>
-<span id="cb11-14"><a></a></span>
-<span id="cb11-15"><a></a>    <span class="co">/**</span></span>
-<span id="cb11-16"><a></a>     <span class="co">*</span> Looks at the value at the beginning of the queue without removing it</span>
-<span id="cb11-17"><a></a><span class="co">     * </span><span class="an">@return</span> the value of type T at the beginning of the queue</span>
-<span id="cb11-18"><a></a>     <span class="co">*</span> <span class="an">@throws</span><span class="co"> </span><span class="an">java.util.NoSuchElementException</span><span class="co"> </span>if the queue is empty</span>
-<span id="cb11-19"><a></a>     <span class="co">*/</span></span>
-<span id="cb11-20"><a></a>    T <span class="fu">peek</span><span class="op">();</span></span>
-<span id="cb11-21"><a></a></span>
-<span id="cb11-22"><a></a>    <span class="co">/**</span></span>
-<span id="cb11-23"><a></a><span class="co">     * </span><span class="an">@return</span> true if Queue is empty<span class="co">,</span> false otherwise</span>
-<span id="cb11-24"><a></a>     <span class="co">*/</span></span>
-<span id="cb11-25"><a></a>    <span class="dt">boolean</span> <span class="fu">isEmpty</span><span class="op">();</span></span>
-<span id="cb11-26"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="implementation-of-the-queue-interface" class="slide level2">
 <h2>Implementation of the Queue Interface</h2>
@@ -1437,69 +1408,6 @@ back  ┌───┬───┬───┬───┐  front
  enqueue(E)
  front index: 3
  rear index: 2</code></pre>
-</section>
-<section id="array-interface-and-arrayqueue-implementation" class="slide level2">
-<h2>Array interface and ArrayQueue implementation</h2>
-<p>Submit your <code>Array.java</code> and <code>ArrayQueue.java</code> files to <a href>gradescope</a></p>
-</section>
-<section id="arrayqueue" class="slide level2">
-<h2>ArrayQueue</h2>
-<p>Problem: <code>enqueue()</code> is not dealing with what happens when <code>count == capacity</code> (it silently overwrites the front element)</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode numberSource java number-lines code-with-copy"><code class="sourceCode java"><span id="cb17-1"><a></a><span class="kw">import</span> <span class="im">java</span><span class="op">.</span><span class="im">util</span><span class="op">.</span><span class="im">NoSuchElementException</span><span class="op">;</span></span>
-<span id="cb17-2"><a></a></span>
-<span id="cb17-3"><a></a><span class="kw">public</span> <span class="kw">class</span> ArrayQueue<span class="op">&lt;</span>T<span class="op">&gt;</span> <span class="kw">implements</span> <span class="bu">Queue</span><span class="op">&lt;</span>T<span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb17-4"><a></a>    <span class="kw">private</span> T<span class="op">[]</span> queue<span class="op">;</span></span>
-<span id="cb17-5"><a></a>    <span class="kw">private</span> <span class="dt">int</span> count<span class="op">;</span></span>
-<span id="cb17-6"><a></a>    <span class="kw">private</span> <span class="dt">int</span> front<span class="op">;</span></span>
-<span id="cb17-7"><a></a>    <span class="kw">private</span> <span class="dt">int</span> rear<span class="op">;</span></span>
-<span id="cb17-8"><a></a>    <span class="kw">private</span> <span class="dt">int</span> capacity<span class="op">;</span></span>
-<span id="cb17-9"><a></a></span>
-<span id="cb17-10"><a></a>    <span class="at">@SuppressWarnings</span><span class="op">(</span><span class="st">&quot;unchecked&quot;</span><span class="op">)</span></span>
-<span id="cb17-11"><a></a>    <span class="kw">public</span> <span class="fu">ArrayQueue</span><span class="op">(</span><span class="dt">int</span> capacity<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb17-12"><a></a>        queue <span class="op">=</span> <span class="op">(</span>T<span class="op">[])</span> <span class="kw">new</span> <span class="bu">Object</span><span class="op">[</span>capacity<span class="op">];</span></span>
-<span id="cb17-13"><a></a>        count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb17-14"><a></a>        front <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb17-15"><a></a>        rear <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb17-16"><a></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">capacity</span> <span class="op">=</span> capacity<span class="op">;</span></span>
-<span id="cb17-17"><a></a>    <span class="op">}</span></span>
-<span id="cb17-18"><a></a></span>
-<span id="cb17-19"><a></a>    <span class="at">@Override</span></span>
-<span id="cb17-20"><a></a>    <span class="kw">public</span> T <span class="fu">dequeue</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb17-21"><a></a>        <span class="cf">if</span> <span class="op">(</span><span class="fu">isEmpty</span><span class="op">())</span> <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">NoSuchElementException</span><span class="op">(</span><span class="st">&quot;queue is empty&quot;</span><span class="op">);</span></span>
-<span id="cb17-22"><a></a>        T out <span class="op">=</span> queue<span class="op">[</span>front<span class="op">];</span></span>
-<span id="cb17-23"><a></a>        queue<span class="op">[</span>front<span class="op">]</span> <span class="op">=</span> <span class="kw">null</span><span class="op">;</span></span>
-<span id="cb17-24"><a></a>        front <span class="op">=</span> <span class="op">(</span>front <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">%</span> capacity<span class="op">;</span></span>
-<span id="cb17-25"><a></a>        count<span class="op">--;</span></span>
-<span id="cb17-26"><a></a>        <span class="cf">return</span> out<span class="op">;</span></span>
-<span id="cb17-27"><a></a>    <span class="op">}</span></span>
-<span id="cb17-28"><a></a></span>
-<span id="cb17-29"><a></a>    <span class="at">@Override</span></span>
-<span id="cb17-30"><a></a>    <span class="kw">public</span> T <span class="fu">peek</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb17-31"><a></a>        <span class="cf">if</span> <span class="op">(</span><span class="fu">isEmpty</span><span class="op">())</span> <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">NoSuchElementException</span><span class="op">(</span><span class="st">&quot;queue is empty&quot;</span><span class="op">);</span></span>
-<span id="cb17-32"><a></a>        <span class="cf">return</span> queue<span class="op">[</span>front<span class="op">];</span></span>
-<span id="cb17-33"><a></a>    <span class="op">}</span></span>
-<span id="cb17-34"><a></a></span>
-<span id="cb17-35"><a></a>    <span class="at">@Override</span></span>
-<span id="cb17-36"><a></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">enqueue</span><span class="op">(</span>T data<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb17-37"><a></a>        queue<span class="op">[</span>rear<span class="op">]</span> <span class="op">=</span> data<span class="op">;</span></span>
-<span id="cb17-38"><a></a>        count<span class="op">++;</span></span>
-<span id="cb17-39"><a></a>        rear <span class="op">=</span> <span class="op">(</span>rear <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">%</span> capacity<span class="op">;</span></span>
-<span id="cb17-40"><a></a>    <span class="op">}</span></span>
-<span id="cb17-41"><a></a></span>
-<span id="cb17-42"><a></a>    <span class="at">@Override</span></span>
-<span id="cb17-43"><a></a>    <span class="kw">public</span> <span class="dt">boolean</span> <span class="fu">isEmpty</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb17-44"><a></a>        <span class="cf">return</span> count <span class="op">==</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb17-45"><a></a>    <span class="op">}</span></span>
-<span id="cb17-46"><a></a></span>
-<span id="cb17-47"><a></a>    <span class="at">@Override</span></span>
-<span id="cb17-48"><a></a>    <span class="kw">public</span> <span class="bu">String</span> <span class="fu">toString</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb17-49"><a></a>        <span class="bu">String</span> out <span class="op">=</span> <span class="st">&quot;&quot;</span><span class="op">;</span></span>
-<span id="cb17-50"><a></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> front<span class="op">;</span> i <span class="op">&lt;</span> front <span class="op">+</span> count<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb17-51"><a></a>            out <span class="op">+=</span> i <span class="op">%</span> capacity <span class="op">+</span> <span class="st">&quot; - &quot;</span> <span class="op">+</span> queue<span class="op">[</span>i <span class="op">%</span> capacity<span class="op">]</span> <span class="op">+</span> <span class="st">&quot; &quot;</span><span class="op">;</span></span>
-<span id="cb17-52"><a></a>        <span class="op">}</span></span>
-<span id="cb17-53"><a></a>        <span class="cf">return</span> out<span class="op">.</span><span class="fu">trim</span><span class="op">();</span></span>
-<span id="cb17-54"><a></a>    <span class="op">}</span></span>
-<span id="cb17-55"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 
 </section></section>
