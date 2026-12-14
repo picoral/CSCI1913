@@ -8215,7 +8215,7 @@
     "href": "slides/slides-13-01.html#implementation-of-the-stack-interface-1",
     "title": "Stacks and Queues",
     "section": "Implementation of the Stack Interface",
-    "text": "Implementation of the Stack Interface\n\nStack as a linked list vs. array implementation\n\nArrayStack constructor takes the capacity as an argument – decide what happens when the array is full (resize or throw an exception)\n\nDownload Node.java to use with your LinkedStack implementation.\nDownload UseStack.java to test your implementations.\n\nSubmit your Stack.java interface, along with ArrayStack.java and LinkedStack.java implementations to gradescope"
+    "text": "Implementation of the Stack Interface\n\nStack as a linked list vs. array implementation\n\nArrayStack constructor takes the capacity as an argument – decide what happens when the array is full (resize or throw an exception)\n\nDownload Node.java to use with your LinkedStack implementation.\nDownload UseStack.java to test your implementations."
   },
   {
     "objectID": "slides/slides-13-01.html#stack-applications",
