@@ -1192,52 +1192,6 @@ Map (NOT a Collection)  →  HashMap, LinkedHashMap, TreeMap</code></pre>
 <li><code>getFirst()</code> / <code>getLast()</code> on an empty collection throw <code>NoSuchElementException</code></li>
 <li><code>reversed()</code> works on all of them: <code>ages.reversed()</code> iterates keys from largest to smallest</li>
 </ul>
-</section>
-<section id="challenge-1-gradebook" class="slide level2">
-<h2>Challenge 1 – gradebook</h2>
-<p>Data (this code should be in GradeBook’s main):</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a></a>Student alice = new Student(&quot;Alice&quot;, new double[]{100, 80, 95, 85, 92});</span>
-<span id="cb11-2"><a></a>Student peter = new Student(&quot;Peter&quot;, new double[]{98, 88, 92, 83, 87});</span>
-<span id="cb11-3"><a></a>Student joan = new Student(&quot;Joan&quot;, new double[]{75, 80, 78, 82, 72});</span>
-<span id="cb11-4"><a></a>Student alex = new Student(&quot;Alex&quot;, new double[]{100, 98, 95, 96, 93});</span>
-<span id="cb11-5"><a></a>Student julienne = new Student(&quot;Julienne&quot;, new double[]{100, 100, 98, 95, 92});</span>
-<span id="cb11-6"><a></a>Student philip = new Student(&quot;Philip&quot;, new double[]{88, 82, 85, 85, 82});</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Output:</p>
-<pre><code>1. Julienne: 97.0
-2. Alex: 96.4
-3. Alice: 90.4
-4. Peter: 89.6
-5. Philip: 84.4
-6. Joan: 77.4</code></pre>
-<p>Submit your <code>Student.java</code> and <code>GradeBook.java</code> (GradeBook has main with the print statements) to <a href>gradescope</a></p>
-</section>
-<section id="challenge-2-phone-book" class="slide level2">
-<h2>Challenge 2 – phone book</h2>
-<p>Create a <code>PhoneBook</code> class that stores contact information (Name + Phone Number). Phone number should be exactly 10 digits.</p>
-<ul>
-<li>You can use <code>String.valueOf(phoneNumber).length() == 10</code> for validation of the <code>Long</code> variable</li>
-<li><code>.add(String, Long)</code> and <code>.get(String)</code> should be constant time for runtime</li>
-<li>Submit your <code>PhoneBook.java</code> to <a href>gradescope</a></li>
-</ul>
-</section>
-<section id="challenge-2-phone-book-1" class="slide level2">
-<h2>Challenge 2 – phone book</h2>
-<p>Test code:</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource {java} number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a></a>public static void main(String[] args) {</span>
-<span id="cb13-2"><a></a>  PhoneBook contacts = new PhoneBook();</span>
-<span id="cb13-3"><a></a>  </span>
-<span id="cb13-4"><a></a>  // each of these add calls should be constant time</span>
-<span id="cb13-5"><a></a>  contacts.add(&quot;Wali&quot;, 5553428631L);</span>
-<span id="cb13-6"><a></a>  contacts.add(&quot;Emilia&quot;, 573147373L); // Invalid phone number</span>
-<span id="cb13-7"><a></a>  contacts.add(&quot;Seo-yun&quot;, 5552574665L);</span>
-<span id="cb13-8"><a></a>  contacts.add(&quot;Flor&quot;, 5559083456L);</span>
-<span id="cb13-9"><a></a>  System.out.println(contacts.length()); // 3</span>
-<span id="cb13-10"><a></a>  </span>
-<span id="cb13-11"><a></a>  // each of these get calls should be constant time</span>
-<span id="cb13-12"><a></a>  System.out.println(contacts.get(&quot;Flor&quot;)); // 5559083456</span>
-<span id="cb13-13"><a></a>  System.out.println(contacts.get(&quot;Emilia&quot;)); // Contact not in PhoneBook</span>
-<span id="cb13-14"><a></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Submit your <code>PhoneBook.java</code> to <a href>gradescope</a></p>
 
 
 </section>
