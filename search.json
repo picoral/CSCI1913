@@ -8460,7 +8460,7 @@
     "href": "slides/slides-14-02.html#classes-and-objects",
     "title": "Python OOP",
     "section": "Classes and Objects",
-    "text": "Classes and Objects\nNo primitives in python, everything is an object and everything has a class.\nUse the class keyword to write your own classes\nclass MyClass:\n  # code for class goes here\nTo create an object:\nobj = MyClass()"
+    "text": "Classes and Objects\nUse the class keyword to write your own classes\nclass MyClass:\n  # code for class goes here\nTo create an object:\nobj = MyClass()"
   },
   {
     "objectID": "slides/slides-14-02.html#init-method-and-instance-variables",
@@ -8608,5 +8608,12 @@
     "title": "Java Collections Framework",
     "section": "Quick collections: List.of, Set.of, Map.of",
     "text": "Quick collections: List.of, Set.of, Map.of\nList&lt;String&gt; names = new ArrayList&lt;&gt;(List.of(\"Ana\", \"Bo\", \"Cy\"));\nCompared to:\nList&lt;String&gt; names = new ArrayList&lt;&gt;();\nnames.add(\"Ana\");\nnames.add(\"Bo\");\nnames.add(\"Cy\");"
+  },
+  {
+    "objectID": "slides/slides-14-02.html#quiz-11",
+    "href": "slides/slides-14-02.html#quiz-11",
+    "title": "Python OOP",
+    "section": "Quiz 11",
+    "text": "Quiz 11\nYou have 10 minutes to complete the quiz."
   }
 ]
